@@ -1,33 +1,48 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-const _networkMessage =
-    'Tidak dapat terhubung ke server. Periksa koneksi internet lalu coba lagi.';
-const _invalidCredentialsMessage = 'Email atau password salah.';
-const _rateLimitMessage =
-    'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
-const _genericMessage = 'Terjadi kesalahan. Coba lagi beberapa saat lagi.';
+import '../../l10n/app_localizations.dart';
 
-String authErrorMessage(Object error) {
+enum AuthFailure {
+  network,
+  invalidCredentials,
+  emailNotConfirmed,
+  userBanned,
+  rateLimited,
+  unknown,
+}
+
+AuthFailure classifyAuthError(Object error) {
   if (error is AuthRetryableFetchException) {
-    return _networkMessage;
+    return AuthFailure.network;
   }
   if (error is AuthException) {
     switch (error.code) {
       case 'invalid_credentials':
-        return _invalidCredentialsMessage;
+        return AuthFailure.invalidCredentials;
       case 'email_not_confirmed':
-        return 'Email belum dikonfirmasi. Hubungi admin.';
+        return AuthFailure.emailNotConfirmed;
       case 'user_banned':
-        return 'Akun diblokir. Hubungi admin.';
+        return AuthFailure.userBanned;
       case 'over_request_rate_limit':
-        return _rateLimitMessage;
+        return AuthFailure.rateLimited;
     }
     switch (error.statusCode) {
       case '400':
-        return _invalidCredentialsMessage;
+        return AuthFailure.invalidCredentials;
       case '429':
-        return _rateLimitMessage;
+        return AuthFailure.rateLimited;
     }
   }
-  return _genericMessage;
+  return AuthFailure.unknown;
+}
+
+extension AuthFailureMessage on AuthFailure {
+  String message(AppLocalizations l10n) => switch (this) {
+    AuthFailure.network => l10n.authErrorNetwork,
+    AuthFailure.invalidCredentials => l10n.authErrorInvalidCredentials,
+    AuthFailure.emailNotConfirmed => l10n.authErrorEmailNotConfirmed,
+    AuthFailure.userBanned => l10n.authErrorUserBanned,
+    AuthFailure.rateLimited => l10n.authErrorRateLimited,
+    AuthFailure.unknown => l10n.authErrorUnknown,
+  };
 }

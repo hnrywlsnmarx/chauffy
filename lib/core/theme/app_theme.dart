@@ -5,6 +5,7 @@ abstract final class AppColors {
   static const field = Color(0xFFF5F6F8);
   static const hint = Color(0xFF8A949D);
   static const muted = Color(0xFF606970);
+  static const attention = Color(0xFFFFF3DC);
   static const background = Color(0xFFFFFFFF);
 }
 

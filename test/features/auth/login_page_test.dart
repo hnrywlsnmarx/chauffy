@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:chauffy/core/l10n/locale_controller.dart';
 import 'package:chauffy/data/repositories/auth_repository.dart';
 import 'package:chauffy/features/auth/login_page.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../support/localized_app.dart';
 
 class _FakeAuthRepository implements AuthRepository {
   _FakeAuthRepository({this.error});
@@ -38,18 +41,30 @@ class _FakeAuthRepository implements AuthRepository {
 Future<_FakeAuthRepository> _pumpLogin(
   WidgetTester tester, {
   Object? error,
+  LocaleStore? store,
 }) async {
   final repository = _FakeAuthRepository(error: error);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [authRepositoryProvider.overrideWithValue(repository)],
-      child: const MaterialApp(home: LoginPage()),
+      overrides: [
+        authRepositoryProvider.overrideWithValue(repository),
+        localeStoreProvider.overrideWithValue(store ?? MemoryLocaleStore()),
+      ],
+      child: const LocalizedTestApp(home: LoginPage()),
     ),
   );
+  await tester.pumpAndSettle();
   return repository;
 }
 
-Finder _field(String label) => find.widgetWithText(TextFormField, label);
+Finder _field(String hint) => find.widgetWithText(TextFormField, hint);
+
+Finder _button(String label) => find.widgetWithText(FilledButton, label);
+
+Future<void> _switchTo(WidgetTester tester, String languageCode) async {
+  await tester.tap(find.byKey(ValueKey('language-$languageCode')));
+  await tester.pumpAndSettle();
+}
 
 void main() {
   testWidgets('shows validation errors and does not call sign in', (
@@ -57,15 +72,15 @@ void main() {
   ) async {
     final repository = await _pumpLogin(tester);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.tap(_button(en.signInButton));
     await tester.pump();
 
-    expect(find.text('Email wajib diisi.'), findsOneWidget);
-    expect(find.text('Password wajib diisi.'), findsOneWidget);
+    expect(find.text(en.emailRequired), findsOneWidget);
+    expect(find.text(en.passwordRequired), findsOneWidget);
     expect(repository.calls, isEmpty);
   });
 
-  testWidgets('submits trimmed email and shows mapped error', (tester) async {
+  testWidgets('submits email as typed and shows mapped error', (tester) async {
     final repository = await _pumpLogin(
       tester,
       error: const AuthApiException(
@@ -75,22 +90,22 @@ void main() {
       ),
     );
 
-    await tester.enterText(_field('Email'), ' supir@test.com ');
-    await tester.enterText(_field('Password'), 'salah');
-    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.enterText(_field(en.emailHint), ' supir@test.com ');
+    await tester.enterText(_field(en.passwordHint), 'salah');
+    await tester.tap(_button(en.signInButton));
     await tester.pumpAndSettle();
 
     expect(repository.calls, [(' supir@test.com ', 'salah')]);
-    expect(find.text('Email atau password salah.'), findsOneWidget);
+    expect(find.text(en.authErrorInvalidCredentials), findsOneWidget);
   });
 
   testWidgets('disables form while submitting', (tester) async {
     final repository = await _pumpLogin(tester);
     repository.pending = Completer<void>();
 
-    await tester.enterText(_field('Email'), 'supir@test.com');
-    await tester.enterText(_field('Password'), 'rahasia');
-    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.enterText(_field(en.emailHint), 'supir@test.com');
+    await tester.enterText(_field(en.passwordHint), 'rahasia');
+    await tester.tap(_button(en.signInButton));
     await tester.pump();
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -103,7 +118,7 @@ void main() {
 
     repository.pending!.complete();
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    expect(_button(en.signInButton), findsOneWidget);
   });
 
   testWidgets('toggles password visibility', (tester) async {
@@ -111,14 +126,86 @@ void main() {
 
     EditableText passwordText() => tester.widget<EditableText>(
       find.descendant(
-        of: _field('Password'),
+        of: _field(en.passwordHint),
         matching: find.byType(EditableText),
       ),
     );
 
     expect(passwordText().obscureText, isTrue);
-    await tester.tap(find.byTooltip('Tampilkan password'));
+    await tester.tap(find.byTooltip(en.showPassword));
     await tester.pump();
     expect(passwordText().obscureText, isFalse);
+    expect(find.byTooltip(en.hidePassword), findsOneWidget);
+  });
+
+  testWidgets('is English by default and switches to Indonesian', (
+    tester,
+  ) async {
+    final store = MemoryLocaleStore();
+    await _pumpLogin(tester, store: store);
+
+    expect(find.text(en.signInSubtitle), findsOneWidget);
+    expect(_button(en.signInButton), findsOneWidget);
+
+    await _switchTo(tester, 'id');
+
+    expect(find.text(id.signInSubtitle), findsOneWidget);
+    expect(_button(id.signInButton), findsOneWidget);
+    expect(_field(id.passwordHint), findsOneWidget);
+    expect(store.read(), 'id');
+
+    await _switchTo(tester, 'en');
+
+    expect(find.text(en.signInSubtitle), findsOneWidget);
+    expect(store.read(), 'en');
+  });
+
+  testWidgets('starts in the stored language', (tester) async {
+    await _pumpLogin(tester, store: MemoryLocaleStore('id'));
+
+    expect(find.text(id.signInSubtitle), findsOneWidget);
+    expect(
+      find.text(id.forgotPasswordPrompt + id.contactAdmin),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('visible errors follow a language switch', (tester) async {
+    await _pumpLogin(
+      tester,
+      error: const AuthApiException('x', statusCode: '429'),
+    );
+
+    await tester.tap(_button(en.signInButton));
+    await tester.pump();
+    expect(find.text(en.emailRequired), findsOneWidget);
+
+    await _switchTo(tester, 'id');
+    expect(find.text(id.emailRequired), findsOneWidget);
+    expect(find.text(en.emailRequired), findsNothing);
+
+    await tester.enterText(_field(id.emailHint), 'supir@test.com');
+    await tester.enterText(_field(id.passwordHint), 'rahasia');
+    await tester.tap(_button(id.signInButton));
+    await tester.pumpAndSettle();
+    expect(find.text(id.authErrorRateLimited), findsOneWidget);
+
+    await _switchTo(tester, 'en');
+    expect(find.text(en.authErrorRateLimited), findsOneWidget);
+  });
+
+  testWidgets('switches to Italian', (tester) async {
+    final store = MemoryLocaleStore();
+    await _pumpLogin(tester, store: store);
+
+    await _switchTo(tester, 'it');
+
+    expect(find.text(it.signInSubtitle), findsOneWidget);
+    expect(_button(it.signInButton), findsOneWidget);
+    expect(
+      find.text(it.forgotPasswordPrompt + it.contactAdmin),
+      findsOneWidget,
+    );
+    expect(store.read(), 'it');
   });
 }

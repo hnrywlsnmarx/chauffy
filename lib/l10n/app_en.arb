@@ -1,0 +1,123 @@
+{
+  "@@locale": "en",
+  "appTitle": "Chauffy",
+  "signInTitle": "Sign in",
+  "signInSubtitle": "Please sign in to continue.",
+  "emailHint": "Email",
+  "passwordHint": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signInButton": "Sign in",
+  "forgotPasswordPrompt": "Forgot password? ",
+  "contactAdmin": "Contact admin.",
+  "emailRequired": "Email is required.",
+  "emailInvalid": "Enter a valid email address.",
+  "passwordRequired": "Password is required.",
+  "authErrorNetwork": "Can't reach the server. Check your internet connection and try again.",
+  "authErrorInvalidCredentials": "Incorrect email or password.",
+  "authErrorEmailNotConfirmed": "Email not confirmed yet. Contact admin.",
+  "authErrorUserBanned": "This account is blocked. Contact admin.",
+  "authErrorRateLimited": "Too many attempts. Please wait a moment and try again.",
+  "authErrorUnknown": "Something went wrong. Please try again shortly.",
+  "sessionLoadFailedTitle": "Couldn't load your account",
+  "sessionLoadFailedBody": "Check your internet connection and try again.",
+  "retry": "Try again",
+  "signOut": "Sign out",
+  "signOutFailed": "Couldn't sign out. Please try again.",
+  "inactiveTitle": "Account not active",
+  "inactiveBody": "Your account hasn't been activated or assigned a role yet. Contact admin to activate it.",
+  "checkAgain": "Check again",
+  "shiftTitle": "Shift",
+  "summaryTitle": "Summary",
+  "greeting": "Hi, {name}",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "languageLabel": "Language",
+  "accountMenu": "Account",
+  "roleDriver": "Driver",
+  "roleDirector": "Director",
+  "roleAdmin": "Admin",
+  "tripReadyTitle": "Ready for pick up",
+  "tripReadyBody": "Tap Pick up once the director is in the car.",
+  "pickUpButton": "Pick up",
+  "tripOpenTitle": "On trip",
+  "tripStartedAt": "Picked up at {time}",
+  "@tripStartedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tripElapsed": "{hours}h {minutes}m",
+  "@tripElapsed": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "dropOffButton": "Drop off",
+  "dropOffConfirmTitle": "End this trip?",
+  "dropOffConfirmBody": "Make sure the director has arrived.",
+  "cancel": "Cancel",
+  "confirmYes": "Yes",
+  "gettingLocation": "Getting location…",
+  "saving": "Saving…",
+  "pickUpRecorded": "Pick up recorded at {time}.",
+  "@pickUpRecorded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dropOffRecorded": "Drop off recorded at {time}.",
+  "@dropOffRecorded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recordedWithoutLocation": "Location was not available.",
+  "pickupRequestedTitle": "Pickup requested",
+  "requestedAt": "Requested at {time}",
+  "@requestedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "requestPickupTitle": "Need a pickup?",
+  "requestPickupBody": "The driver will be notified right away.",
+  "requestPickupButton": "Request pickup",
+  "requestNoteHint": "Note (optional), e.g. pickup point",
+  "send": "Send",
+  "pickupPendingBody": "Waiting for the driver.",
+  "cancelRequestButton": "Cancel request",
+  "cancelRequestConfirm": "Cancel this pickup request?",
+  "requestSent": "Pickup request sent.",
+  "requestCancelled": "Pickup request cancelled.",
+  "loadFailed": "Couldn't load data.",
+  "summaryComingSoon": "Daily summary is coming soon.",
+  "actionErrorNetwork": "Can't reach the server. Check your internet connection and try again.",
+  "actionErrorNotAllowed": "You don't have access to do this.",
+  "actionErrorOpenTripExists": "A trip is already in progress.",
+  "actionErrorOverlap": "This time overlaps another trip.",
+  "actionErrorTripTooLong": "This trip is too long to close. Ask admin to correct it.",
+  "actionErrorTripFlagged": "This trip was marked incomplete.",
+  "actionErrorAlreadyRequested": "You already have a pending pickup request.",
+  "actionErrorRequestClosed": "This request is no longer pending.",
+  "actionErrorNoteTooLong": "Note is too long (max 500 characters).",
+  "actionErrorUnknown": "Something went wrong. Please try again."
+}

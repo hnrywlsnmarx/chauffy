@@ -2,81 +2,101 @@ import 'package:chauffy/features/auth/auth_error_message.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../support/localized_app.dart';
+
 void main() {
-  group('authErrorMessage', () {
+  group('classifyAuthError', () {
     test('network failure', () {
       expect(
-        authErrorMessage(AuthRetryableFetchException()),
-        contains('koneksi internet'),
+        classifyAuthError(AuthRetryableFetchException()),
+        AuthFailure.network,
       );
     });
 
     test('invalid credentials by code', () {
       expect(
-        authErrorMessage(
+        classifyAuthError(
           const AuthApiException(
             'Invalid login credentials',
             statusCode: '400',
             code: 'invalid_credentials',
           ),
         ),
-        'Email atau password salah.',
+        AuthFailure.invalidCredentials,
       );
     });
 
     test('invalid credentials by status fallback', () {
       expect(
-        authErrorMessage(
+        classifyAuthError(
           const AuthApiException('Bad request', statusCode: '400'),
         ),
-        'Email atau password salah.',
+        AuthFailure.invalidCredentials,
       );
     });
 
     test('email not confirmed', () {
       expect(
-        authErrorMessage(
+        classifyAuthError(
           const AuthApiException(
             'x',
             statusCode: '400',
             code: 'email_not_confirmed',
           ),
         ),
-        contains('belum dikonfirmasi'),
+        AuthFailure.emailNotConfirmed,
       );
     });
 
     test('banned user', () {
       expect(
-        authErrorMessage(
+        classifyAuthError(
           const AuthApiException('x', statusCode: '400', code: 'user_banned'),
         ),
-        contains('diblokir'),
+        AuthFailure.userBanned,
       );
     });
 
     test('rate limit by code and status', () {
       expect(
-        authErrorMessage(
+        classifyAuthError(
           const AuthApiException('x', code: 'over_request_rate_limit'),
         ),
-        contains('Terlalu banyak'),
+        AuthFailure.rateLimited,
       );
       expect(
-        authErrorMessage(const AuthApiException('x', statusCode: '429')),
-        contains('Terlalu banyak'),
+        classifyAuthError(const AuthApiException('x', statusCode: '429')),
+        AuthFailure.rateLimited,
       );
     });
 
     test('unknown error', () {
+      expect(classifyAuthError(Exception('boom')), AuthFailure.unknown);
       expect(
-        authErrorMessage(Exception('boom')),
-        contains('Terjadi kesalahan'),
+        classifyAuthError(const AuthApiException('x', statusCode: '500')),
+        AuthFailure.unknown,
+      );
+    });
+  });
+
+  group('AuthFailure.message', () {
+    test('uses the active language', () {
+      expect(
+        AuthFailure.invalidCredentials.message(en),
+        'Incorrect email or password.',
       );
       expect(
-        authErrorMessage(const AuthApiException('x', statusCode: '500')),
-        contains('Terjadi kesalahan'),
+        AuthFailure.invalidCredentials.message(id),
+        'Email atau kata sandi salah.',
       );
+    });
+
+    test('every failure has a distinct message in each language', () {
+      for (final l10n in [en, id]) {
+        final messages = AuthFailure.values.map((f) => f.message(l10n));
+        expect(messages.every((m) => m.isNotEmpty), isTrue);
+        expect(messages.toSet(), hasLength(AuthFailure.values.length));
+      }
     });
   });
 }

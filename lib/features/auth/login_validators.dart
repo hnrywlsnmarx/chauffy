@@ -1,19 +1,21 @@
+import '../../l10n/app_localizations.dart';
+
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-String? validateEmail(String? value) {
+String? validateEmail(AppLocalizations l10n, String? value) {
   final email = value?.trim() ?? '';
   if (email.isEmpty) {
-    return 'Email wajib diisi.';
+    return l10n.emailRequired;
   }
   if (!_emailPattern.hasMatch(email)) {
-    return 'Format email tidak valid.';
+    return l10n.emailInvalid;
   }
   return null;
 }
 
-String? validatePassword(String? value) {
+String? validatePassword(AppLocalizations l10n, String? value) {
   if (value == null || value.isEmpty) {
-    return 'Password wajib diisi.';
+    return l10n.passwordRequired;
   }
   return null;
 }
