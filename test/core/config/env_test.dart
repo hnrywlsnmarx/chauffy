@@ -5,10 +5,7 @@ void main() {
   group('Env.validate', () {
     test('accepts https url and publishable key', () {
       expect(
-        Env.validate(
-          url: 'https://abc.supabase.co',
-          key: 'sb_publishable_xyz',
-        ),
+        Env.validate(url: 'https://abc.supabase.co', key: 'sb_publishable_xyz'),
         isEmpty,
       );
     });
@@ -28,10 +25,9 @@ void main() {
     });
 
     test('rejects secret key', () {
-      expect(
-        Env.validate(url: 'https://abc.supabase.co', key: 'sb_secret_x'),
-        ['SUPABASE_ANON_KEY must not be a secret key'],
-      );
+      expect(Env.validate(url: 'https://abc.supabase.co', key: 'sb_secret_x'), [
+        'SUPABASE_ANON_KEY must not be a secret key',
+      ]);
     });
   });
 }

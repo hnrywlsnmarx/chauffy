@@ -47,3 +47,4 @@ app.*.map.json
 # Secrets / local config (jangan di-commit)
 env.json
 .notes/
+/public/
