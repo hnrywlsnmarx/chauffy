@@ -293,4 +293,78 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get actionErrorUnknown => 'Terjadi kesalahan. Coba lagi.';
+
+  @override
+  String get navTripLog => 'Log Perjalanan';
+
+  @override
+  String get navAttendance => 'Absensi';
+
+  @override
+  String get attendanceTitle => 'Absensi';
+
+  @override
+  String get clockInButton => 'Clock In';
+
+  @override
+  String get clockOutButton => 'Clock Out';
+
+  @override
+  String get attendanceReadyTitle => 'Belum clock in';
+
+  @override
+  String get attendanceReadyBody => 'Tekan tombol saat mulai kerja hari ini.';
+
+  @override
+  String get attendanceOpenTitle => 'Sudah clock in';
+
+  @override
+  String get attendanceDoneTitle => 'Selesai hari ini';
+
+  @override
+  String get attendanceDoneLabel => 'Selesai';
+
+  @override
+  String clockedInAt(String time) {
+    return 'Clock in pukul $time';
+  }
+
+  @override
+  String clockedOutAt(String time) {
+    return 'Clock out pukul $time';
+  }
+
+  @override
+  String clockInRecorded(String time) {
+    return 'Clock in tercatat pukul $time.';
+  }
+
+  @override
+  String clockOutRecorded(String time) {
+    return 'Clock out tercatat pukul $time.';
+  }
+
+  @override
+  String get clockOutConfirmTitle => 'Clock out sekarang?';
+
+  @override
+  String get clockOutConfirmBody => 'Clock in hanya bisa sekali sehari.';
+
+  @override
+  String get actionErrorAlreadyClockedIn => 'Anda sudah clock in hari ini.';
+
+  @override
+  String get actionErrorAttendanceDayEnded =>
+      'Hari absensi itu sudah lewat. Silakan clock in untuk hari ini.';
+
+  @override
+  String get actionErrorFeatureDisabled =>
+      'Fitur ini sedang dimatikan. Tampilan sudah diperbarui.';
+
+  @override
+  String get noFeaturesTitle => 'Belum ada fitur yang aktif';
+
+  @override
+  String get noFeaturesBody =>
+      'Minta admin menyalakan Absensi atau Log Perjalanan. Tarik ke bawah untuk memuat ulang.';
 }

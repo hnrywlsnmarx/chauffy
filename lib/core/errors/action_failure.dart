@@ -16,6 +16,9 @@ enum ActionFailure {
   requestClosed,
   arrivalClosed,
   noteTooLong,
+  alreadyClockedIn,
+  attendanceDayEnded,
+  featureDisabled,
   unknown,
 }
 
@@ -31,6 +34,9 @@ const _codes = {
   'arrival_not_found': ActionFailure.arrivalClosed,
   'arrival_already_started': ActionFailure.arrivalClosed,
   'note_too_long': ActionFailure.noteTooLong,
+  'already_clocked_in': ActionFailure.alreadyClockedIn,
+  'attendance_day_ended': ActionFailure.attendanceDayEnded,
+  'feature_disabled': ActionFailure.featureDisabled,
 };
 
 ActionFailure classifyActionError(Object error) {
@@ -58,6 +64,9 @@ extension ActionFailureMessage on ActionFailure {
     ActionFailure.requestClosed => l10n.actionErrorRequestClosed,
     ActionFailure.arrivalClosed => l10n.actionErrorArrivalClosed,
     ActionFailure.noteTooLong => l10n.actionErrorNoteTooLong,
+    ActionFailure.alreadyClockedIn => l10n.actionErrorAlreadyClockedIn,
+    ActionFailure.attendanceDayEnded => l10n.actionErrorAttendanceDayEnded,
+    ActionFailure.featureDisabled => l10n.actionErrorFeatureDisabled,
     ActionFailure.unknown => l10n.actionErrorUnknown,
   };
 }

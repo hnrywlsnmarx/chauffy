@@ -1,14 +1,17 @@
 import 'dart:async';
 
 import 'package:chauffy/data/location_service.dart';
+import 'package:chauffy/data/models/attendance.dart';
 import 'package:chauffy/data/models/location_fix.dart';
 import 'package:chauffy/data/models/pickup_arrival.dart';
 import 'package:chauffy/data/models/pickup_request.dart';
 import 'package:chauffy/data/models/profile.dart';
 import 'package:chauffy/data/models/shift.dart';
+import 'package:chauffy/data/repositories/attendance_repository.dart';
 import 'package:chauffy/data/repositories/auth_repository.dart';
 import 'package:chauffy/data/repositories/pickup_repository.dart';
 import 'package:chauffy/data/repositories/profile_repository.dart';
+import 'package:chauffy/data/repositories/settings_repository.dart';
 import 'package:chauffy/data/repositories/shift_repository.dart';
 
 class FakeAuthRepository implements AuthRepository {
@@ -222,4 +225,64 @@ PickupRequest arrivedRequest({String requestedBy = 'director'}) {
     createdAt: DateTime.utc(2026, 12, 15, 1, 12),
     arrivedAt: DateTime.utc(2026, 12, 15, 1, 40),
   );
+}
+
+class FakeSettingsRepository implements SettingsRepository {
+  FakeSettingsRepository([Map<String, bool>? enabled])
+    : enabled = {...?enabled};
+
+  final Map<String, bool> enabled;
+
+  @override
+  Future<AppFeatures> fetchFeatures() async => AppFeatures({...enabled});
+}
+
+class FakeAttendanceRepository implements AttendanceRepository {
+  FakeAttendanceRepository({this.today});
+
+  Attendance? today;
+  Object? nextError;
+  final clockIns = <String>[];
+  final clockOuts = <String>[];
+
+  @override
+  Future<Attendance?> fetchToday(String driverId) async => today;
+
+  @override
+  Future<Attendance> clockIn({
+    required String attendanceId,
+    required DateTime deviceAt,
+  }) async {
+    clockIns.add(attendanceId);
+    _throwIfNeeded();
+    final saved = Attendance(
+      id: attendanceId,
+      clockInAt: DateTime.utc(2026, 12, 15, 0, 30),
+    );
+    today = saved;
+    return saved;
+  }
+
+  @override
+  Future<Attendance> clockOut({
+    required String attendanceId,
+    required DateTime deviceAt,
+  }) async {
+    clockOuts.add(attendanceId);
+    _throwIfNeeded();
+    final saved = Attendance(
+      id: attendanceId,
+      clockInAt: today!.clockInAt,
+      clockOutAt: DateTime.utc(2026, 12, 15, 9, 45),
+    );
+    today = saved;
+    return saved;
+  }
+
+  void _throwIfNeeded() {
+    if (nextError case final error?) {
+      nextError = null;
+      throw error;
+    }
+  }
 }

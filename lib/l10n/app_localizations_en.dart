@@ -290,4 +290,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get navTripLog => 'Trip Log';
+
+  @override
+  String get navAttendance => 'Attendance';
+
+  @override
+  String get attendanceTitle => 'Attendance';
+
+  @override
+  String get clockInButton => 'Clock In';
+
+  @override
+  String get clockOutButton => 'Clock Out';
+
+  @override
+  String get attendanceReadyTitle => 'Not clocked in yet';
+
+  @override
+  String get attendanceReadyBody => 'Tap the button when you start work today.';
+
+  @override
+  String get attendanceOpenTitle => 'You are clocked in';
+
+  @override
+  String get attendanceDoneTitle => 'Done for today';
+
+  @override
+  String get attendanceDoneLabel => 'Done';
+
+  @override
+  String clockedInAt(String time) {
+    return 'Clocked in at $time';
+  }
+
+  @override
+  String clockedOutAt(String time) {
+    return 'Clocked out at $time';
+  }
+
+  @override
+  String clockInRecorded(String time) {
+    return 'Clocked in at $time.';
+  }
+
+  @override
+  String clockOutRecorded(String time) {
+    return 'Clocked out at $time.';
+  }
+
+  @override
+  String get clockOutConfirmTitle => 'Clock out now?';
+
+  @override
+  String get clockOutConfirmBody => 'You can clock in only once a day.';
+
+  @override
+  String get actionErrorAlreadyClockedIn =>
+      'You have already clocked in today.';
+
+  @override
+  String get actionErrorAttendanceDayEnded =>
+      'That attendance day is over. Clock in again for today.';
+
+  @override
+  String get actionErrorFeatureDisabled =>
+      'This feature is turned off. The screen has been updated.';
+
+  @override
+  String get noFeaturesTitle => 'No features are turned on';
+
+  @override
+  String get noFeaturesBody =>
+      'Ask the admin to turn on Attendance or Trip Log. Pull down to refresh.';
 }

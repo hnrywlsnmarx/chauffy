@@ -11,6 +11,7 @@ import '../../data/location_service.dart';
 import '../../data/models/location_fix.dart';
 import '../../data/models/pickup_arrival.dart';
 import '../../data/models/shift.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/shift_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/profile_menu.dart';
@@ -33,11 +34,13 @@ class ShiftPage extends ConsumerWidget {
           ref
             ..invalidate(pickupRequestsProvider)
             ..invalidate(openShiftProvider)
-            ..invalidate(openArrivalProvider);
+            ..invalidate(openArrivalProvider)
+            ..invalidate(appFeaturesProvider);
           try {
             await Future.wait([
               ref.read(openShiftProvider.future),
               ref.read(openArrivalProvider.future),
+              ref.read(appFeaturesProvider.future),
             ]);
           } on Exception {
             return;
@@ -187,6 +190,10 @@ class _TripPanelState extends ConsumerState<TripPanel> {
     if (failure == ActionFailure.arrivalClosed) {
       ref.invalidate(openArrivalProvider);
     }
+    if (failure == ActionFailure.featureDisabled) {
+      _pendingArrivalId = null;
+      ref.invalidate(appFeaturesProvider);
+    }
     messenger.showSnackBar(SnackBar(content: Text(failure.message(l10n))));
   }
 
@@ -318,7 +325,8 @@ class _TripPanelState extends ConsumerState<TripPanel> {
   void _reload() {
     ref
       ..invalidate(openShiftProvider)
-      ..invalidate(openArrivalProvider);
+      ..invalidate(openArrivalProvider)
+      ..invalidate(appFeaturesProvider);
   }
 
   _ActionButton _button(
@@ -349,6 +357,7 @@ class _TripPanelState extends ConsumerState<TripPanel> {
     final l10n = AppLocalizations.of(context);
     final shift = ref.watch(openShiftProvider);
     final arrival = ref.watch(openArrivalProvider);
+    final features = ref.watch(appFeaturesProvider);
 
     if (shift.hasError || arrival.hasError) {
       return _TripCard(
@@ -358,7 +367,9 @@ class _TripPanelState extends ConsumerState<TripPanel> {
         action: OutlinedButton(onPressed: _reload, child: Text(l10n.retry)),
       );
     }
-    if (!shift.hasValue || !arrival.hasValue) {
+    if (!shift.hasValue ||
+        !arrival.hasValue ||
+        features.isLoading && !features.hasValue) {
       return const Padding(
         padding: EdgeInsets.all(48),
         child: Center(child: CircularProgressIndicator()),
@@ -407,6 +418,21 @@ class _TripPanelState extends ConsumerState<TripPanel> {
           Icons.undo,
           () => _cancelArrival(openArrival),
           primary: false,
+        ),
+      );
+    }
+
+    if (!(features.value?.arrival ?? true)) {
+      return _TripCard(
+        key: const ValueKey('trip-ready'),
+        icon: Icons.directions_car_filled_outlined,
+        title: l10n.tripReadyTitle,
+        lines: const [],
+        action: _button(
+          'start-trip',
+          l10n.startTripButton,
+          Icons.hail,
+          _startTrip,
         ),
       );
     }

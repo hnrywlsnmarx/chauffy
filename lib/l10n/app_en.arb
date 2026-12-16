@@ -144,5 +144,54 @@
   "actionErrorRequestClosed": "This request is no longer pending.",
   "actionErrorArrivalClosed": "This arrival is no longer active.",
   "actionErrorNoteTooLong": "Note is too long (max 500 characters).",
-  "actionErrorUnknown": "Something went wrong. Please try again."
+  "actionErrorUnknown": "Something went wrong. Please try again.",
+  "navTripLog": "Trip Log",
+  "navAttendance": "Attendance",
+  "attendanceTitle": "Attendance",
+  "clockInButton": "Clock In",
+  "clockOutButton": "Clock Out",
+  "attendanceReadyTitle": "Not clocked in yet",
+  "attendanceReadyBody": "Tap the button when you start work today.",
+  "attendanceOpenTitle": "You are clocked in",
+  "attendanceDoneTitle": "Done for today",
+  "attendanceDoneLabel": "Done",
+  "clockedInAt": "Clocked in at {time}",
+  "@clockedInAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockedOutAt": "Clocked out at {time}",
+  "@clockedOutAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockInRecorded": "Clocked in at {time}.",
+  "@clockInRecorded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockOutRecorded": "Clocked out at {time}.",
+  "@clockOutRecorded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "clockOutConfirmTitle": "Clock out now?",
+  "clockOutConfirmBody": "You can clock in only once a day.",
+  "actionErrorAlreadyClockedIn": "You have already clocked in today.",
+  "actionErrorAttendanceDayEnded": "That attendance day is over. Clock in again for today.",
+  "actionErrorFeatureDisabled": "This feature is turned off. The screen has been updated.",
+  "noFeaturesTitle": "No features are turned on",
+  "noFeaturesBody": "Ask the admin to turn on Attendance or Trip Log. Pull down to refresh."
 }

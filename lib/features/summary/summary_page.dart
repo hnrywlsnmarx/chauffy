@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/app_role.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import '../auth/profile_menu.dart';
@@ -19,17 +20,21 @@ class SummaryPage extends ConsumerWidget {
     final session = ref.watch(sessionStateProvider);
     final isDirector =
         session is SessionReady && session.role == AppRole.director;
+    final pickupRequestEnabled =
+        ref.watch(appFeaturesProvider).value?.pickupRequest ?? true;
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.summaryTitle),
         actions: const [ProfileMenuButton()],
       ),
       body: RefreshIndicator(
-        onRefresh: () async => ref.invalidate(pickupRequestsProvider),
+        onRefresh: () async => ref
+          ..invalidate(pickupRequestsProvider)
+          ..invalidate(appFeaturesProvider),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
-            if (isDirector) ...[
+            if (isDirector && pickupRequestEnabled) ...[
               const RequestPickupCard(),
               const SizedBox(height: 16),
             ],

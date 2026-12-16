@@ -7,13 +7,16 @@ import 'package:chauffy/data/models/app_role.dart';
 import 'package:chauffy/data/models/profile.dart';
 import 'package:chauffy/data/push/foreground_notifier.dart';
 import 'package:chauffy/data/push/push_service.dart';
+import 'package:chauffy/data/repositories/attendance_repository.dart';
 import 'package:chauffy/data/repositories/auth_repository.dart';
 import 'package:chauffy/data/repositories/pickup_repository.dart';
 import 'package:chauffy/data/repositories/profile_repository.dart';
+import 'package:chauffy/data/repositories/settings_repository.dart';
 import 'package:chauffy/data/repositories/shift_repository.dart';
 import 'package:chauffy/features/auth/auth_providers.dart';
 import 'package:chauffy/features/auth/push_sync.dart';
 import 'package:chauffy/features/auth/session_state.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,8 +27,12 @@ class AppHarness {
     FakeShiftRepository? shifts,
     FakePickupRepository? pickups,
     FakeLocationService? location,
+    FakeSettingsRepository? settings,
+    FakeAttendanceRepository? attendance,
     String? storedLanguage,
   }) : shifts = shifts ?? FakeShiftRepository(),
+       settings = settings ?? FakeSettingsRepository(),
+       attendance = attendance ?? FakeAttendanceRepository(),
        pickups = pickups ?? FakePickupRepository(),
        location = location ?? FakeLocationService(),
        localeStore = MemoryLocaleStore(storedLanguage);
@@ -33,6 +40,8 @@ class AppHarness {
   final FakeShiftRepository shifts;
   final FakePickupRepository pickups;
   final FakeLocationService location;
+  final FakeSettingsRepository settings;
+  final FakeAttendanceRepository attendance;
   final MemoryLocaleStore localeStore;
   final auth = FakeAuthRepository();
   final profiles = FakeProfileRepository();
@@ -54,6 +63,8 @@ class AppHarness {
           shiftRepositoryProvider.overrideWithValue(shifts),
           pickupRepositoryProvider.overrideWithValue(pickups),
           locationServiceProvider.overrideWithValue(location),
+          settingsRepositoryProvider.overrideWithValue(settings),
+          attendanceRepositoryProvider.overrideWithValue(attendance),
           foregroundPushProvider.overrideWith((ref) => pushMessages.stream),
           foregroundNotifierProvider.overrideWithValue(notifier),
         ],
@@ -85,4 +96,9 @@ SessionReady readySession(AppRole role, {String id = 'user-1'}) {
     ),
     role: role,
   );
+}
+
+Future<void> openTripLog(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('nav-trip-log')));
+  await tester.pumpAndSettle();
 }

@@ -612,6 +612,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get actionErrorUnknown;
+
+  /// No description provided for @navTripLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Log'**
+  String get navTripLog;
+
+  /// No description provided for @navAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get navAttendance;
+
+  /// No description provided for @attendanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendanceTitle;
+
+  /// No description provided for @clockInButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock In'**
+  String get clockInButton;
+
+  /// No description provided for @clockOutButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock Out'**
+  String get clockOutButton;
+
+  /// No description provided for @attendanceReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not clocked in yet'**
+  String get attendanceReadyTitle;
+
+  /// No description provided for @attendanceReadyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button when you start work today.'**
+  String get attendanceReadyBody;
+
+  /// No description provided for @attendanceOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are clocked in'**
+  String get attendanceOpenTitle;
+
+  /// No description provided for @attendanceDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today'**
+  String get attendanceDoneTitle;
+
+  /// No description provided for @attendanceDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get attendanceDoneLabel;
+
+  /// No description provided for @clockedInAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Clocked in at {time}'**
+  String clockedInAt(String time);
+
+  /// No description provided for @clockedOutAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Clocked out at {time}'**
+  String clockedOutAt(String time);
+
+  /// No description provided for @clockInRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Clocked in at {time}.'**
+  String clockInRecorded(String time);
+
+  /// No description provided for @clockOutRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Clocked out at {time}.'**
+  String clockOutRecorded(String time);
+
+  /// No description provided for @clockOutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock out now?'**
+  String get clockOutConfirmTitle;
+
+  /// No description provided for @clockOutConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can clock in only once a day.'**
+  String get clockOutConfirmBody;
+
+  /// No description provided for @actionErrorAlreadyClockedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already clocked in today.'**
+  String get actionErrorAlreadyClockedIn;
+
+  /// No description provided for @actionErrorAttendanceDayEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'That attendance day is over. Clock in again for today.'**
+  String get actionErrorAttendanceDayEnded;
+
+  /// No description provided for @actionErrorFeatureDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is turned off. The screen has been updated.'**
+  String get actionErrorFeatureDisabled;
+
+  /// No description provided for @noFeaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No features are turned on'**
+  String get noFeaturesTitle;
+
+  /// No description provided for @noFeaturesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the admin to turn on Attendance or Trip Log. Pull down to refresh.'**
+  String get noFeaturesBody;
 }
 
 class _AppLocalizationsDelegate

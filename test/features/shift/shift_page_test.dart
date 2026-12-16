@@ -36,6 +36,7 @@ Future<AppHarness> _pumpDriver(
     location: location,
   );
   await harness.pump(tester, readySession(AppRole.driver));
+  await openTripLog(tester);
   return harness;
 }
 

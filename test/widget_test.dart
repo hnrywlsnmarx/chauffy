@@ -39,6 +39,7 @@ void main() {
 
   testWidgets('driver sees shift page ready for pick up', (tester) async {
     await AppHarness().pump(tester, readySession(AppRole.driver));
+    await openTripLog(tester);
     expect(find.byType(ShiftPage), findsOneWidget);
     expect(find.byKey(const ValueKey('trip-ready')), findsOneWidget);
   });
@@ -49,7 +50,9 @@ void main() {
     expect(find.byKey(const ValueKey('request-idle')), findsOneWidget);
   });
 
-  testWidgets('foreground push shows a snackbar and a notification', (tester) async {
+  testWidgets('foreground push shows a snackbar and a notification', (
+    tester,
+  ) async {
     final harness = AppHarness();
     await harness.pump(tester, readySession(AppRole.driver));
 
@@ -132,7 +135,7 @@ void main() {
 
     expect(harness.auth.signOutCalls, 1);
     expect(find.text('Budi Santoso'), findsNothing);
-    expect(find.text(id.tripReadyTitle), findsOneWidget);
+    expect(find.text(id.attendanceReadyTitle), findsOneWidget);
   });
 
   testWidgets('signed-in language is synced to the profile', (tester) async {

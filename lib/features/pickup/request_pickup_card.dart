@@ -7,6 +7,7 @@ import '../../core/utils/time_format.dart';
 import '../../core/utils/uuid.dart';
 import '../../data/models/pickup_request.dart';
 import '../../data/repositories/pickup_repository.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_providers.dart';
 import '../auth/session_state.dart';
@@ -41,6 +42,9 @@ class _RequestPickupCardState extends ConsumerState<RequestPickupCard> {
       if (failure == ActionFailure.alreadyRequested ||
           failure == ActionFailure.requestClosed) {
         ref.invalidate(pickupRequestsProvider);
+      }
+      if (failure == ActionFailure.featureDisabled) {
+        ref.invalidate(appFeaturesProvider);
       }
       messenger.showSnackBar(SnackBar(content: Text(failure.message(l10n))));
     } finally {

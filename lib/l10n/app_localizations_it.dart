@@ -294,4 +294,81 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get actionErrorUnknown => 'Si è verificato un errore. Riprova.';
+
+  @override
+  String get navTripLog => 'Registro viaggi';
+
+  @override
+  String get navAttendance => 'Presenze';
+
+  @override
+  String get attendanceTitle => 'Presenze';
+
+  @override
+  String get clockInButton => 'Entrata';
+
+  @override
+  String get clockOutButton => 'Uscita';
+
+  @override
+  String get attendanceReadyTitle => 'Entrata non ancora registrata';
+
+  @override
+  String get attendanceReadyBody =>
+      'Tocca il pulsante quando inizi a lavorare oggi.';
+
+  @override
+  String get attendanceOpenTitle => 'Entrata registrata';
+
+  @override
+  String get attendanceDoneTitle => 'Giornata conclusa';
+
+  @override
+  String get attendanceDoneLabel => 'Fatto';
+
+  @override
+  String clockedInAt(String time) {
+    return 'Entrata alle $time';
+  }
+
+  @override
+  String clockedOutAt(String time) {
+    return 'Uscita alle $time';
+  }
+
+  @override
+  String clockInRecorded(String time) {
+    return 'Entrata registrata alle $time.';
+  }
+
+  @override
+  String clockOutRecorded(String time) {
+    return 'Uscita registrata alle $time.';
+  }
+
+  @override
+  String get clockOutConfirmTitle => 'Registrare l\'uscita ora?';
+
+  @override
+  String get clockOutConfirmBody =>
+      'L\'entrata si può registrare una sola volta al giorno.';
+
+  @override
+  String get actionErrorAlreadyClockedIn =>
+      'Hai già registrato l\'entrata oggi.';
+
+  @override
+  String get actionErrorAttendanceDayEnded =>
+      'Quella giornata è conclusa. Registra l\'entrata per oggi.';
+
+  @override
+  String get actionErrorFeatureDisabled =>
+      'Questa funzione è disattivata. La schermata è stata aggiornata.';
+
+  @override
+  String get noFeaturesTitle => 'Nessuna funzione attiva';
+
+  @override
+  String get noFeaturesBody =>
+      'Chiedi all\'amministratore di attivare Presenze o Registro viaggi. Trascina in basso per aggiornare.';
 }
