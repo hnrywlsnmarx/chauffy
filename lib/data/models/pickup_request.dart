@@ -1,5 +1,6 @@
 enum PickupStatus {
   pending('pending'),
+  arrived('arrived'),
   cancelled('cancelled'),
   fulfilled('fulfilled'),
   unknown('');
@@ -25,6 +26,7 @@ class PickupRequest {
     required this.status,
     required this.createdAt,
     this.note,
+    this.arrivedAt,
   });
 
   factory PickupRequest.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,10 @@ class PickupRequest {
       status: PickupStatus.parse(json['status'] as String?),
       createdAt: DateTime.parse(json['created_at'] as String),
       note: json['note'] as String?,
+      arrivedAt: switch (json['arrived_at']) {
+        final String value => DateTime.parse(value),
+        _ => null,
+      },
     );
   }
 
@@ -42,6 +48,9 @@ class PickupRequest {
   final PickupStatus status;
   final DateTime createdAt;
   final String? note;
+  final DateTime? arrivedAt;
 
   bool get isPending => status == PickupStatus.pending;
+  bool get isArrived => status == PickupStatus.arrived;
+  bool get isOpen => isPending || isArrived;
 }

@@ -112,15 +112,33 @@ class _RequestPickupCardState extends ConsumerState<RequestPickupCard> {
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    final pending = (requests.value ?? const <PickupRequest>[])
-        .where((r) => r.isPending && r.requestedBy == userId)
+    final open = (requests.value ?? const <PickupRequest>[])
+        .where((r) => r.isOpen && r.requestedBy == userId)
         .firstOrNull;
+    final arrivedAt = open?.isArrived == true ? open?.arrivedAt : null;
+    final String key;
+    final IconData icon;
+    final String title;
+    if (open == null) {
+      key = 'request-idle';
+      icon = Icons.hail;
+      title = l10n.requestPickupTitle;
+    } else if (arrivedAt != null) {
+      key = 'request-arrived';
+      icon = Icons.where_to_vote_outlined;
+      title = l10n.driverArrivedTitle;
+    } else {
+      key = 'request-pending';
+      icon = Icons.schedule;
+      title = l10n.pickupRequestedTitle;
+    }
+    final muted = textTheme.bodyMedium?.copyWith(color: AppColors.muted);
 
     return Container(
-      key: ValueKey(pending == null ? 'request-idle' : 'request-pending'),
+      key: ValueKey(key),
       padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
       decoration: BoxDecoration(
-        color: pending == null ? AppColors.field : AppColors.attention,
+        color: open == null ? AppColors.field : AppColors.attention,
         borderRadius: const BorderRadius.all(Radius.circular(24)),
       ),
       child: Column(
@@ -135,50 +153,44 @@ class _RequestPickupCardState extends ConsumerState<RequestPickupCard> {
                 color: AppColors.background,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                pending == null ? Icons.hail : Icons.schedule,
-                size: 32,
-                color: AppColors.primary,
-              ),
+              child: Icon(icon, size: 32, color: AppColors.primary),
             ),
           ),
           const SizedBox(height: 20),
           Text(
-            pending == null
-                ? l10n.requestPickupTitle
-                : l10n.pickupRequestedTitle,
+            title,
             textAlign: TextAlign.center,
             style: textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 6),
-          if (pending == null)
+          if (open == null)
             Text(
               l10n.requestPickupBody,
               textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+              style: muted,
             )
           else ...[
             Text(
-              l10n.requestedAt(formatClock(context, pending.createdAt)),
+              arrivedAt != null
+                  ? l10n.arrivedAt(formatClock(context, arrivedAt))
+                  : l10n.requestedAt(formatClock(context, open.createdAt)),
               textAlign: TextAlign.center,
             ),
-            if (pending.note case final note?)
-              Text(
-                note,
-                textAlign: TextAlign.center,
-                style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
-              ),
+            if (open.note case final note?)
+              Text(note, textAlign: TextAlign.center, style: muted),
             const SizedBox(height: 4),
             Text(
-              l10n.pickupPendingBody,
+              arrivedAt != null
+                  ? l10n.driverArrivedBody
+                  : l10n.pickupPendingBody,
               textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+              style: muted,
             ),
           ],
           const SizedBox(height: 28),
-          if (pending == null)
+          if (open == null)
             FilledButton.icon(
               key: const ValueKey('request-pickup'),
               onPressed: _busy ? null : _request,
@@ -191,7 +203,7 @@ class _RequestPickupCardState extends ConsumerState<RequestPickupCard> {
           else
             OutlinedButton(
               key: const ValueKey('cancel-request'),
-              onPressed: _busy ? null : () => _cancel(pending),
+              onPressed: _busy ? null : () => _cancel(open),
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(54),
                 shape: const StadiumBorder(),

@@ -1,13 +1,18 @@
+import 'dart:async';
+
 import 'package:chauffy/app.dart';
 import 'package:chauffy/core/l10n/locale_controller.dart';
 import 'package:chauffy/data/location_service.dart';
 import 'package:chauffy/data/models/app_role.dart';
 import 'package:chauffy/data/models/profile.dart';
+import 'package:chauffy/data/push/foreground_notifier.dart';
+import 'package:chauffy/data/push/push_service.dart';
 import 'package:chauffy/data/repositories/auth_repository.dart';
 import 'package:chauffy/data/repositories/pickup_repository.dart';
 import 'package:chauffy/data/repositories/profile_repository.dart';
 import 'package:chauffy/data/repositories/shift_repository.dart';
 import 'package:chauffy/features/auth/auth_providers.dart';
+import 'package:chauffy/features/auth/push_sync.dart';
 import 'package:chauffy/features/auth/session_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +36,8 @@ class AppHarness {
   final MemoryLocaleStore localeStore;
   final auth = FakeAuthRepository();
   final profiles = FakeProfileRepository();
+  final pushMessages = StreamController<PushMessage>.broadcast();
+  final notifier = FakeForegroundNotifier();
 
   Future<void> pump(
     WidgetTester tester,
@@ -47,6 +54,8 @@ class AppHarness {
           shiftRepositoryProvider.overrideWithValue(shifts),
           pickupRepositoryProvider.overrideWithValue(pickups),
           locationServiceProvider.overrideWithValue(location),
+          foregroundPushProvider.overrideWith((ref) => pushMessages.stream),
+          foregroundNotifierProvider.overrideWithValue(notifier),
         ],
         child: const ChauffyApp(),
       ),
@@ -57,6 +66,13 @@ class AppHarness {
       await tester.pump();
     }
   }
+}
+
+class FakeForegroundNotifier implements ForegroundNotifier {
+  final shown = <PushMessage>[];
+
+  @override
+  Future<void> show(PushMessage message) async => shown.add(message);
 }
 
 SessionReady readySession(AppRole role, {String id = 'user-1'}) {

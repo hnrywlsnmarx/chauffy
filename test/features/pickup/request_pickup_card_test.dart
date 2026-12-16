@@ -107,4 +107,24 @@ void main() {
     expect(calls, hasLength(2));
     expect(calls[0].requestId, calls[1].requestId);
   });
+
+  testWidgets('director sees when the driver has arrived and can cancel', (
+    tester,
+  ) async {
+    final harness = await _pumpDirector(
+      tester,
+      pickups: FakePickupRepository([arrivedRequest(requestedBy: 'user-1')]),
+    );
+
+    expect(find.byKey(const ValueKey('request-arrived')), findsOneWidget);
+    expect(find.text(en.driverArrivedTitle), findsOneWidget);
+    expect(find.text(en.driverArrivedBody), findsOneWidget);
+    expect(find.byKey(const ValueKey('request-pickup')), findsNothing);
+
+    await _tapKey(tester, 'cancel-request');
+    await _tapKey(tester, 'confirm-cancel-request');
+
+    expect(harness.pickups.cancelCalls, ['req-1']);
+    expect(find.byKey(const ValueKey('request-idle')), findsOneWidget);
+  });
 }

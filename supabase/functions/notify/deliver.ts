@@ -1,10 +1,10 @@
 import { JWT } from "npm:google-auth-library@10";
 
-import { formatTime, mapUrl, templatesFor } from "./messages.ts";
+import { formatTime, mapUrl, placeLabel, templatesFor } from "./messages.ts";
 
 export type Notification = {
   id: number;
-  event: "pickup_started" | "pickup_requested" | "pickup_cancelled";
+  event: "pickup_started" | "pickup_requested" | "pickup_cancelled" | "driver_arrived" | "arrival_cancelled";
   channel: "whatsapp" | "push";
   payload: Record<string, unknown>;
   attempts: number;
@@ -122,7 +122,7 @@ async function fcmAccessToken(account: ServiceAccount): Promise<string> {
 }
 
 async function sendPush(
-  tokens: string[],
+  targets: string[],
   title: string,
   body: string,
   data: Record<string, string>,
@@ -133,7 +133,7 @@ async function sendPush(
   const errors: string[] = [];
   let sent = 0;
   let retryable = false;
-  for (const token of tokens) {
+  for (const token of targets) {
     const response = await fetch(
       `https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`,
       {
@@ -147,7 +147,10 @@ async function sendPush(
             token,
             notification: { title, body },
             data,
-            android: { priority: "HIGH" },
+            android: {
+              priority: "HIGH",
+              notification: { channel_id: "pickup_requests" },
+            },
           },
         }),
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -158,13 +161,11 @@ async function sendPush(
       continue;
     }
     const detail = await response.text();
+    errors.push(`fcm ${response.status} ${token.slice(0, 6)}: ${detail.slice(0, 300)}`);
     if (response.status === 404 || /UNREGISTERED|registration-token-not-registered/.test(detail)) {
-      invalidTokens.push(token);
-    } else if (response.status === 400 && /INVALID_ARGUMENT/.test(detail) && /token/i.test(detail)) {
       invalidTokens.push(token);
     } else {
       retryable ||= response.status === 429 || response.status >= 500;
-      errors.push(`fcm ${response.status}: ${detail.slice(0, 200)}`);
     }
   }
   if (sent > 0) {
@@ -185,20 +186,33 @@ export async function deliver(notification: Notification): Promise<Outcome> {
   const language = notification.recipient_language || "en";
   const payload = notification.payload;
 
+  const driverEvent = notification.event === "driver_arrived"
+    ? { at: text(payload.arrived_at), message: t.driverArrived }
+    : notification.event === "arrival_cancelled"
+    ? { at: text(payload.cancelled_at), message: t.arrivalCancelled }
+    : notification.event === "pickup_started"
+    ? { at: text(payload.start_at), message: t.pickupStarted }
+    : null;
+  if (driverEvent) {
+    const ageMinutes = (Date.now() - new Date(driverEvent.at).getTime()) / 60_000;
+    if (payload.is_offline === true || !(ageMinutes <= STALE_PICKUP_MINUTES)) {
+      return { result: "skipped", error: "stale pickup" };
+    }
+  }
+
   if (notification.channel === "whatsapp") {
     if (!notification.whatsapp_number) {
       return { result: "skipped", error: "no whatsapp number" };
     }
-    if (notification.event !== "pickup_started") {
+    if (!driverEvent) {
       return { result: "skipped", error: `unsupported whatsapp event ${notification.event}` };
     }
-    const startAt = text(payload.start_at);
-    const ageMinutes = (Date.now() - new Date(startAt).getTime()) / 60_000;
-    if (payload.is_offline === true || ageMinutes > STALE_PICKUP_MINUTES) {
-      return { result: "skipped", error: "stale pickup" };
-    }
-    const lines = [t.pickupStarted(text(payload.driver_name), formatTime(startAt, language, timeZone()))];
-    if (typeof payload.lat === "number" && typeof payload.lng === "number") {
+    const time = formatTime(driverEvent.at, language, timeZone());
+    const place = notification.event === "driver_arrived"
+      ? placeLabel(payload.place_name, payload.lat, payload.lng)
+      : undefined;
+    const lines = [driverEvent.message(text(payload.driver_name), time, place)];
+    if (notification.event !== "arrival_cancelled" && typeof payload.lat === "number" && typeof payload.lng === "number") {
       lines.push(t.location(mapUrl(payload.lat, payload.lng)));
     }
     return await sendWhatsApp(notification.whatsapp_number, lines.join("\n"));
@@ -206,6 +220,35 @@ export async function deliver(notification: Notification): Promise<Outcome> {
 
   if (notification.push_tokens.length === 0) {
     return { result: "skipped", error: "no push token" };
+  }
+  if (notification.event === "driver_arrived") {
+    const at = text(payload.arrived_at);
+    return await sendPush(
+      notification.push_tokens,
+      t.driverArrivedTitle,
+      t.driverArrivedBody(
+        text(payload.driver_name),
+        formatTime(at, language, timeZone()),
+        placeLabel(payload.place_name, payload.lat, payload.lng),
+      ),
+      {
+        event: notification.event,
+        arrival_id: text(payload.arrival_id),
+        request_id: text(payload.request_id),
+      },
+    );
+  }
+  if (notification.event === "arrival_cancelled") {
+    return await sendPush(
+      notification.push_tokens,
+      t.arrivalCancelledTitle,
+      t.arrivalCancelledBody(text(payload.driver_name), formatTime(text(payload.cancelled_at), language, timeZone())),
+      {
+        event: notification.event,
+        arrival_id: text(payload.arrival_id),
+        request_id: text(payload.request_id),
+      },
+    );
   }
   const requester = text(payload.requester_name);
   const data = { event: notification.event, request_id: text(payload.request_id) };

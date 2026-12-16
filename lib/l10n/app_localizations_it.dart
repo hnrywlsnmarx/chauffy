@@ -122,14 +122,42 @@ class AppLocalizationsIt extends AppLocalizations {
   String get roleAdmin => 'Amministratore';
 
   @override
-  String get tripReadyTitle => 'Pronto per la corsa';
+  String get tripReadyTitle => 'Pronto per il ritiro';
 
   @override
   String get tripReadyBody =>
-      'Tocca Inizio corsa quando il direttore è in auto.';
+      'Tocca Arrivato quando raggiungi il punto di ritiro.';
 
   @override
-  String get pickUpButton => 'Inizio corsa';
+  String get arriveButton => 'Arrivato al punto di ritiro';
+
+  @override
+  String get arrivedTitle => 'Al punto di ritiro';
+
+  @override
+  String arrivedAt(String time) {
+    return 'Arrivato alle $time';
+  }
+
+  @override
+  String get arrivedBody => 'Tocca Inizio corsa quando il direttore è in auto.';
+
+  @override
+  String arrivalRecorded(String time) {
+    return 'Arrivo registrato alle $time. Il direttore è stato avvisato.';
+  }
+
+  @override
+  String get cancelArrivalButton => 'Annulla arrivo';
+
+  @override
+  String get cancelArrivalConfirm => 'Annullare questo arrivo?';
+
+  @override
+  String get arrivalCancelled => 'Arrivo annullato.';
+
+  @override
+  String get startTripButton => 'Inizio corsa';
 
   @override
   String get tripOpenTitle => 'In corsa';
@@ -166,7 +194,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get saving => 'Salvataggio…';
 
   @override
-  String pickUpRecorded(String time) {
+  String tripStartRecorded(String time) {
     return 'Inizio corsa registrato alle $time.';
   }
 
@@ -203,6 +231,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get pickupPendingBody => 'In attesa dell\'autista.';
+
+  @override
+  String get driverArrivedTitle => 'L\'autista è arrivato';
+
+  @override
+  String get driverArrivedBody => 'L\'autista ti aspetta al punto di ritiro.';
 
   @override
   String get cancelRequestButton => 'Annulla richiesta';
@@ -251,6 +285,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get actionErrorRequestClosed =>
       'Questa richiesta non è più in attesa.';
+
+  @override
+  String get actionErrorArrivalClosed => 'Questo arrivo non è più attivo.';
 
   @override
   String get actionErrorNoteTooLong => 'Nota troppo lunga (max 500 caratteri).';

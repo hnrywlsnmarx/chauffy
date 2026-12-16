@@ -1,4 +1,5 @@
 import 'package:chauffy/data/models/app_role.dart';
+import 'package:chauffy/data/push/push_service.dart';
 import 'package:chauffy/features/auth/inactive_page.dart';
 import 'package:chauffy/features/auth/login_page.dart';
 import 'package:chauffy/features/auth/session_state.dart';
@@ -46,6 +47,31 @@ void main() {
     await AppHarness().pump(tester, readySession(AppRole.director));
     expect(find.byType(SummaryPage), findsOneWidget);
     expect(find.byKey(const ValueKey('request-idle')), findsOneWidget);
+  });
+
+  testWidgets('foreground push shows a snackbar and a notification', (tester) async {
+    final harness = AppHarness();
+    await harness.pump(tester, readySession(AppRole.driver));
+
+    harness.pushMessages.add(
+      const PushMessage(
+        title: 'Pickup requested',
+        body: 'Director requested a pickup at 13:00.',
+        event: 'pickup_requested',
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(
+      find.text('Pickup requested\nDirector requested a pickup at 13:00.'),
+      findsOneWidget,
+    );
+    expect(harness.notifier.shown.single.title, 'Pickup requested');
+    expect(
+      harness.notifier.shown.single.body,
+      'Director requested a pickup at 13:00.',
+    );
   });
 
   testWidgets('admin sees summary page without pickup request', (tester) async {

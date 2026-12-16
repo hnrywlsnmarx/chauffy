@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:chauffy/data/location_service.dart';
 import 'package:chauffy/data/models/location_fix.dart';
+import 'package:chauffy/data/models/pickup_arrival.dart';
 import 'package:chauffy/data/models/pickup_request.dart';
 import 'package:chauffy/data/models/profile.dart';
 import 'package:chauffy/data/models/shift.dart';
@@ -51,16 +52,63 @@ class FakeLocationService implements LocationService {
 
 typedef ShiftCall = ({String shiftId, DateTime deviceAt, LocationFix location});
 
+typedef ArrivalCall = ({
+  String arrivalId,
+  DateTime deviceAt,
+  LocationFix location,
+});
+
 class FakeShiftRepository implements ShiftRepository {
-  FakeShiftRepository({this.openShift});
+  FakeShiftRepository({this.openShift, this.openArrival});
 
   Shift? openShift;
+  PickupArrival? openArrival;
   Object? nextError;
   final starts = <ShiftCall>[];
   final ends = <ShiftCall>[];
+  final arrivals = <ArrivalCall>[];
+  final cancelledArrivals = <String>[];
 
   @override
   Future<Shift?> fetchOpenShift(String driverId) async => openShift;
+
+  @override
+  Future<PickupArrival?> fetchOpenArrival(String driverId) async => openArrival;
+
+  @override
+  Future<PickupArrival> arrive({
+    required String arrivalId,
+    required DateTime deviceAt,
+    required LocationFix location,
+  }) async {
+    arrivals.add((
+      arrivalId: arrivalId,
+      deviceAt: deviceAt,
+      location: location,
+    ));
+    _throwIfNeeded();
+    final arrival = PickupArrival(
+      id: arrivalId,
+      driverId: 'driver',
+      arrivedAt: DateTime.utc(2026, 12, 15, 1, 55),
+    );
+    openArrival = arrival;
+    return arrival;
+  }
+
+  @override
+  Future<PickupArrival> cancelArrival(String arrivalId) async {
+    cancelledArrivals.add(arrivalId);
+    _throwIfNeeded();
+    final arrival = openArrival!;
+    openArrival = null;
+    return PickupArrival(
+      id: arrival.id,
+      driverId: arrival.driverId,
+      arrivedAt: arrival.arrivedAt,
+      cancelledAt: DateTime.utc(2026, 12, 15, 2),
+    );
+  }
 
   @override
   Future<Shift> startShift({
@@ -76,6 +124,7 @@ class FakeShiftRepository implements ShiftRepository {
       startAt: DateTime.utc(2026, 12, 15, 2, 5),
     );
     openShift = shift;
+    openArrival = null;
     return shift;
   }
 
@@ -162,5 +211,15 @@ PickupRequest pendingRequest({String requestedBy = 'director', String? note}) {
     status: PickupStatus.pending,
     createdAt: DateTime.utc(2026, 12, 15, 1, 12),
     note: note,
+  );
+}
+
+PickupRequest arrivedRequest({String requestedBy = 'director'}) {
+  return PickupRequest(
+    id: 'req-1',
+    requestedBy: requestedBy,
+    status: PickupStatus.arrived,
+    createdAt: DateTime.utc(2026, 12, 15, 1, 12),
+    arrivedAt: DateTime.utc(2026, 12, 15, 1, 40),
   );
 }

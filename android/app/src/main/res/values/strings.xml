@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pickup_channel_id" translatable="false">pickup_requests</string>
+    <string name="pickup_channel_name">Pickups</string>
+    <string name="pickup_channel_description">Pickup requests and driver arrivals.</string>
+</resources>

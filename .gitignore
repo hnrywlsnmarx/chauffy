@@ -48,3 +48,8 @@ app.*.map.json
 env.json
 .notes/
 /public/
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+*firebase-adminsdk*.json
+*service-account*.json
+supabase/.temp/

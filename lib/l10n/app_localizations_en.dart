@@ -125,17 +125,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripReadyTitle => 'Ready for pick up';
 
   @override
-  String get tripReadyBody => 'Tap Pick up once the director is in the car.';
+  String get tripReadyBody => 'Tap Arrived when you reach the pickup point.';
 
   @override
-  String get pickUpButton => 'Pick up';
+  String get arriveButton => 'Arrived at pickup point';
+
+  @override
+  String get arrivedTitle => 'At pickup point';
+
+  @override
+  String arrivedAt(String time) {
+    return 'Arrived at $time';
+  }
+
+  @override
+  String get arrivedBody => 'Tap Start trip once the director is in the car.';
+
+  @override
+  String arrivalRecorded(String time) {
+    return 'Arrival recorded at $time. The director has been notified.';
+  }
+
+  @override
+  String get cancelArrivalButton => 'Cancel arrival';
+
+  @override
+  String get cancelArrivalConfirm => 'Cancel this arrival?';
+
+  @override
+  String get arrivalCancelled => 'Arrival cancelled.';
+
+  @override
+  String get startTripButton => 'Start trip';
 
   @override
   String get tripOpenTitle => 'On trip';
 
   @override
   String tripStartedAt(String time) {
-    return 'Picked up at $time';
+    return 'Started at $time';
   }
 
   @override
@@ -165,8 +193,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saving => 'Saving…';
 
   @override
-  String pickUpRecorded(String time) {
-    return 'Pick up recorded at $time.';
+  String tripStartRecorded(String time) {
+    return 'Trip started at $time.';
   }
 
   @override
@@ -202,6 +230,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pickupPendingBody => 'Waiting for the driver.';
+
+  @override
+  String get driverArrivedTitle => 'Your driver has arrived';
+
+  @override
+  String get driverArrivedBody => 'The driver is waiting at the pickup point.';
 
   @override
   String get cancelRequestButton => 'Cancel request';
@@ -247,6 +281,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionErrorRequestClosed => 'This request is no longer pending.';
+
+  @override
+  String get actionErrorArrivalClosed => 'This arrival is no longer active.';
 
   @override
   String get actionErrorNoteTooLong => 'Note is too long (max 500 characters).';

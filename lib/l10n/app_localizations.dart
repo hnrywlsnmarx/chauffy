@@ -316,14 +316,62 @@ abstract class AppLocalizations {
   /// No description provided for @tripReadyBody.
   ///
   /// In en, this message translates to:
-  /// **'Tap Pick up once the director is in the car.'**
+  /// **'Tap Arrived when you reach the pickup point.'**
   String get tripReadyBody;
 
-  /// No description provided for @pickUpButton.
+  /// No description provided for @arriveButton.
   ///
   /// In en, this message translates to:
-  /// **'Pick up'**
-  String get pickUpButton;
+  /// **'Arrived at pickup point'**
+  String get arriveButton;
+
+  /// No description provided for @arrivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'At pickup point'**
+  String get arrivedTitle;
+
+  /// No description provided for @arrivedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived at {time}'**
+  String arrivedAt(String time);
+
+  /// No description provided for @arrivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Start trip once the director is in the car.'**
+  String get arrivedBody;
+
+  /// No description provided for @arrivalRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival recorded at {time}. The director has been notified.'**
+  String arrivalRecorded(String time);
+
+  /// No description provided for @cancelArrivalButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel arrival'**
+  String get cancelArrivalButton;
+
+  /// No description provided for @cancelArrivalConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this arrival?'**
+  String get cancelArrivalConfirm;
+
+  /// No description provided for @arrivalCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival cancelled.'**
+  String get arrivalCancelled;
+
+  /// No description provided for @startTripButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get startTripButton;
 
   /// No description provided for @tripOpenTitle.
   ///
@@ -334,7 +382,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripStartedAt.
   ///
   /// In en, this message translates to:
-  /// **'Picked up at {time}'**
+  /// **'Started at {time}'**
   String tripStartedAt(String time);
 
   /// No description provided for @tripElapsed.
@@ -385,11 +433,11 @@ abstract class AppLocalizations {
   /// **'Saving…'**
   String get saving;
 
-  /// No description provided for @pickUpRecorded.
+  /// No description provided for @tripStartRecorded.
   ///
   /// In en, this message translates to:
-  /// **'Pick up recorded at {time}.'**
-  String pickUpRecorded(String time);
+  /// **'Trip started at {time}.'**
+  String tripStartRecorded(String time);
 
   /// No description provided for @dropOffRecorded.
   ///
@@ -450,6 +498,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for the driver.'**
   String get pickupPendingBody;
+
+  /// No description provided for @driverArrivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your driver has arrived'**
+  String get driverArrivedTitle;
+
+  /// No description provided for @driverArrivedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver is waiting at the pickup point.'**
+  String get driverArrivedBody;
 
   /// No description provided for @cancelRequestButton.
   ///
@@ -534,6 +594,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This request is no longer pending.'**
   String get actionErrorRequestClosed;
+
+  /// No description provided for @actionErrorArrivalClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This arrival is no longer active.'**
+  String get actionErrorArrivalClosed;
 
   /// No description provided for @actionErrorNoteTooLong.
   ///

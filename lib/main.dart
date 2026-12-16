@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -8,6 +10,8 @@ import 'app.dart';
 import 'core/config/env.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/theme/app_theme.dart';
+import 'data/push/foreground_notifier.dart';
+import 'data/push/push_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,9 +22,18 @@ Future<void> main() async {
     url: Env.supabaseUrl,
     publishableKey: Env.supabaseKey,
   );
+  final push = await FirebasePushService.create();
   runApp(
     ProviderScope(
-      overrides: [localeStoreProvider.overrideWithValue(localeStore)],
+      overrides: [
+        localeStoreProvider.overrideWithValue(localeStore),
+        pushServiceProvider.overrideWithValue(push),
+        foregroundNotifierProvider.overrideWithValue(
+          Platform.isAndroid
+              ? const AndroidForegroundNotifier()
+              : const DisabledForegroundNotifier(),
+        ),
+      ],
       child: const ChauffyApp(),
     ),
   );

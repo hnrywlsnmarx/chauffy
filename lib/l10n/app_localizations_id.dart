@@ -125,17 +125,45 @@ class AppLocalizationsId extends AppLocalizations {
   String get tripReadyTitle => 'Siap menjemput';
 
   @override
-  String get tripReadyBody => 'Tekan Jemput setelah direktur naik ke mobil.';
+  String get tripReadyBody => 'Tekan Sudah tiba saat sampai di titik jemput.';
 
   @override
-  String get pickUpButton => 'Jemput';
+  String get arriveButton => 'Sudah tiba di titik jemput';
+
+  @override
+  String get arrivedTitle => 'Di titik jemput';
+
+  @override
+  String arrivedAt(String time) {
+    return 'Tiba pukul $time';
+  }
+
+  @override
+  String get arrivedBody => 'Tekan Mulai perjalanan setelah direktur naik.';
+
+  @override
+  String arrivalRecorded(String time) {
+    return 'Tiba tercatat pukul $time. Direktur sudah diberi tahu.';
+  }
+
+  @override
+  String get cancelArrivalButton => 'Batalkan status tiba';
+
+  @override
+  String get cancelArrivalConfirm => 'Batalkan status tiba ini?';
+
+  @override
+  String get arrivalCancelled => 'Status tiba dibatalkan.';
+
+  @override
+  String get startTripButton => 'Mulai perjalanan';
 
   @override
   String get tripOpenTitle => 'Sedang mengantar';
 
   @override
   String tripStartedAt(String time) {
-    return 'Dijemput pukul $time';
+    return 'Berangkat pukul $time';
   }
 
   @override
@@ -165,8 +193,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get saving => 'Menyimpan…';
 
   @override
-  String pickUpRecorded(String time) {
-    return 'Jemput tercatat pukul $time.';
+  String tripStartRecorded(String time) {
+    return 'Perjalanan dimulai pukul $time.';
   }
 
   @override
@@ -202,6 +230,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pickupPendingBody => 'Menunggu driver.';
+
+  @override
+  String get driverArrivedTitle => 'Driver sudah tiba';
+
+  @override
+  String get driverArrivedBody => 'Driver menunggu di titik jemput.';
 
   @override
   String get cancelRequestButton => 'Batalkan permintaan';
@@ -249,6 +283,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get actionErrorRequestClosed => 'Permintaan ini sudah tidak menunggu.';
+
+  @override
+  String get actionErrorArrivalClosed => 'Status tiba ini sudah tidak aktif.';
 
   @override
   String get actionErrorNoteTooLong =>

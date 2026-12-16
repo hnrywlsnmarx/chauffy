@@ -43,10 +43,32 @@
   "roleDirector": "Director",
   "roleAdmin": "Admin",
   "tripReadyTitle": "Ready for pick up",
-  "tripReadyBody": "Tap Pick up once the director is in the car.",
-  "pickUpButton": "Pick up",
+  "tripReadyBody": "Tap Arrived when you reach the pickup point.",
+  "arriveButton": "Arrived at pickup point",
+  "arrivedTitle": "At pickup point",
+  "arrivedAt": "Arrived at {time}",
+  "@arrivedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedBody": "Tap Start trip once the director is in the car.",
+  "arrivalRecorded": "Arrival recorded at {time}. The director has been notified.",
+  "@arrivalRecorded": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelArrivalButton": "Cancel arrival",
+  "cancelArrivalConfirm": "Cancel this arrival?",
+  "arrivalCancelled": "Arrival cancelled.",
+  "startTripButton": "Start trip",
   "tripOpenTitle": "On trip",
-  "tripStartedAt": "Picked up at {time}",
+  "tripStartedAt": "Started at {time}",
   "@tripStartedAt": {
     "placeholders": {
       "time": {
@@ -72,8 +94,8 @@
   "confirmYes": "Yes",
   "gettingLocation": "Getting location…",
   "saving": "Saving…",
-  "pickUpRecorded": "Pick up recorded at {time}.",
-  "@pickUpRecorded": {
+  "tripStartRecorded": "Trip started at {time}.",
+  "@tripStartRecorded": {
     "placeholders": {
       "time": {
         "type": "String"
@@ -104,6 +126,8 @@
   "requestNoteHint": "Note (optional), e.g. pickup point",
   "send": "Send",
   "pickupPendingBody": "Waiting for the driver.",
+  "driverArrivedTitle": "Your driver has arrived",
+  "driverArrivedBody": "The driver is waiting at the pickup point.",
   "cancelRequestButton": "Cancel request",
   "cancelRequestConfirm": "Cancel this pickup request?",
   "requestSent": "Pickup request sent.",
@@ -118,6 +142,7 @@
   "actionErrorTripFlagged": "This trip was marked incomplete.",
   "actionErrorAlreadyRequested": "You already have a pending pickup request.",
   "actionErrorRequestClosed": "This request is no longer pending.",
+  "actionErrorArrivalClosed": "This arrival is no longer active.",
   "actionErrorNoteTooLong": "Note is too long (max 500 characters).",
   "actionErrorUnknown": "Something went wrong. Please try again."
 }

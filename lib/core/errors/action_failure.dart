@@ -14,6 +14,7 @@ enum ActionFailure {
   tripFlagged,
   alreadyRequested,
   requestClosed,
+  arrivalClosed,
   noteTooLong,
   unknown,
 }
@@ -27,6 +28,8 @@ const _codes = {
   'pickup_already_requested': ActionFailure.alreadyRequested,
   'request_not_pending': ActionFailure.requestClosed,
   'request_not_found': ActionFailure.requestClosed,
+  'arrival_not_found': ActionFailure.arrivalClosed,
+  'arrival_already_started': ActionFailure.arrivalClosed,
   'note_too_long': ActionFailure.noteTooLong,
 };
 
@@ -53,6 +56,7 @@ extension ActionFailureMessage on ActionFailure {
     ActionFailure.tripFlagged => l10n.actionErrorTripFlagged,
     ActionFailure.alreadyRequested => l10n.actionErrorAlreadyRequested,
     ActionFailure.requestClosed => l10n.actionErrorRequestClosed,
+    ActionFailure.arrivalClosed => l10n.actionErrorArrivalClosed,
     ActionFailure.noteTooLong => l10n.actionErrorNoteTooLong,
     ActionFailure.unknown => l10n.actionErrorUnknown,
   };
