@@ -8,6 +8,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'data/push/foreground_notifier.dart';
 import 'features/auth/language_sync.dart';
+import 'features/auth/profile_recheck.dart';
 import 'features/auth/push_sync.dart';
 import 'l10n/app_localizations.dart';
 
@@ -21,6 +22,7 @@ class ChauffyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(profileLanguageSyncProvider);
     ref.watch(pushSyncProvider);
+    ref.watch(profileResumeRecheckProvider);
     ref.listen(foregroundPushProvider, (_, next) {
       final message = next.value;
       if (message != null) {
