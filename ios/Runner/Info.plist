@@ -4,6 +4,10 @@
 <dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Chauffy records the pick-up and drop-off location of each trip.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Chauffy uses the camera to photograph documents for a leave request, such as a doctor's note.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Chauffy lets you attach a photo to a leave request, such as a doctor's note.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

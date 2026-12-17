@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/utils/date_only.dart';
 import '../models/attendance.dart';
+import '../models/attendance_day.dart';
 import '../supabase_client_provider.dart';
 
 class AttendanceRepository {
@@ -18,6 +20,30 @@ class AttendanceRepository {
         .limit(1)
         .maybeSingle();
     return row == null ? null : Attendance.fromJson(row);
+  }
+
+  Future<List<AttendanceDay>> fetchSummary(DateTime from, DateTime to) async {
+    final rows = await _client.rpc<List<dynamic>>(
+      'attendance_summary',
+      params: {'p_from': formatIsoDate(from), 'p_to': formatIsoDate(to)},
+    );
+    return [
+      for (final row in rows)
+        AttendanceDay.fromJson(row as Map<String, dynamic>),
+    ];
+  }
+
+  Future<DateTime?> fetchFirstWorkDate(String driverId, DateTime since) async {
+    final row = await _client
+        .from('attendance_log')
+        .select('work_date')
+        .eq('driver_id', driverId)
+        .gte('work_date', formatIsoDate(since))
+        .order('work_date')
+        .limit(1)
+        .maybeSingle();
+    final value = row?['work_date'];
+    return value is String ? parseDateOnly(value) : null;
   }
 
   Future<Attendance> clockIn({

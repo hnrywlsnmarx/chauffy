@@ -6,11 +6,15 @@ import '../../data/repositories/settings_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../attendance/attendance_page.dart';
 import '../attendance/attendance_providers.dart';
+import '../attendance_summary/attendance_summary_page.dart';
+import '../attendance_summary/attendance_summary_providers.dart';
 import '../auth/profile_menu.dart';
+import '../leave/leave_page.dart';
+import '../leave/leave_providers.dart';
 import '../shift/shift_page.dart';
 import '../shift/shift_providers.dart';
 
-enum _Tab { attendance, tripLog }
+enum _Tab { attendance, tripLog, summary, leave }
 
 class DriverHomePage extends ConsumerStatefulWidget {
   const DriverHomePage({super.key});
@@ -34,6 +38,8 @@ class _DriverHomePageState extends ConsumerState<DriverHomePage> {
     final tabs = [
       if (features.attendance || attendanceOpen) _Tab.attendance,
       if (features.tripLog || tripOpen) _Tab.tripLog,
+      if (features.attendanceSummary) _Tab.summary,
+      if (features.leave) _Tab.leave,
     ];
     if (tabs.isEmpty) {
       return const _NoFeaturesPage();
@@ -51,8 +57,17 @@ class _DriverHomePageState extends ConsumerState<DriverHomePage> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: tabs.indexOf(selected),
         onDestinationSelected: (index) {
-          setState(() => _selected = tabs[index]);
+          final tab = tabs[index];
+          setState(() => _selected = tab);
           ref.invalidate(appFeaturesProvider);
+          if (tab == _Tab.summary) {
+            ref.invalidate(attendanceSummaryProvider);
+          }
+          if (tab == _Tab.leave) {
+            ref
+              ..invalidate(leaveTypesProvider)
+              ..invalidate(myLeaveProvider);
+          }
         },
         destinations: [
           for (final tab in tabs)
@@ -69,6 +84,18 @@ class _DriverHomePageState extends ConsumerState<DriverHomePage> {
                 selectedIcon: const Icon(Icons.route),
                 label: l10n.navTripLog,
               ),
+              _Tab.summary => NavigationDestination(
+                key: const ValueKey('nav-summary'),
+                icon: const Icon(Icons.calendar_month_outlined),
+                selectedIcon: const Icon(Icons.calendar_month),
+                label: l10n.navSummary,
+              ),
+              _Tab.leave => NavigationDestination(
+                key: const ValueKey('nav-leave'),
+                icon: const Icon(Icons.event_busy_outlined),
+                selectedIcon: const Icon(Icons.event_busy),
+                label: l10n.navLeave,
+              ),
             },
         ],
       ),
@@ -78,6 +105,8 @@ class _DriverHomePageState extends ConsumerState<DriverHomePage> {
   Widget _page(_Tab tab) => switch (tab) {
     _Tab.attendance => const AttendancePage(),
     _Tab.tripLog => const ShiftPage(),
+    _Tab.summary => const AttendanceSummaryPage(),
+    _Tab.leave => const LeavePage(),
   };
 }
 

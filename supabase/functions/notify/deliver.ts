@@ -1,10 +1,17 @@
 import { JWT } from "npm:google-auth-library@10";
 
-import { formatTime, mapUrl, placeLabel, templatesFor } from "./messages.ts";
+import { formatPeriod, formatTime, mapUrl, placeLabel, templatesFor } from "./messages.ts";
 
 export type Notification = {
   id: number;
-  event: "pickup_started" | "pickup_requested" | "pickup_cancelled" | "driver_arrived" | "arrival_cancelled";
+  event:
+    | "pickup_started"
+    | "pickup_requested"
+    | "pickup_cancelled"
+    | "driver_arrived"
+    | "arrival_cancelled"
+    | "leave_requested"
+    | "leave_cancelled";
   channel: "whatsapp" | "push";
   payload: Record<string, unknown>;
   attempts: number;
@@ -181,10 +188,64 @@ async function sendPush(
   };
 }
 
+function leaveMessage(
+  notification: Notification,
+  language: string,
+): { title: string; body: string } | null {
+  if (notification.event !== "leave_requested" && notification.event !== "leave_cancelled") {
+    return null;
+  }
+  const t = templatesFor(language);
+  const payload = notification.payload;
+  const type = text(payload[`leave_type_name_${language}`]) || text(payload.leave_type_name_en);
+  const period = formatPeriod(text(payload.start_date), text(payload.end_date), language);
+  const driver = text(payload.driver_name);
+  if (notification.event === "leave_requested") {
+    const days = typeof payload.day_count === "number" ? payload.day_count : null;
+    const lines = [t.leaveRequested(driver, type, period, days)];
+    const reason = text(payload.reason);
+    if (reason) {
+      lines.push(t.reason(reason));
+    }
+    const garageUrl = Deno.env.get("GARAGE_URL")?.trim();
+    if (payload.has_attachment === true && garageUrl) {
+      lines.push(t.seeDetails(garageUrl));
+    }
+    return { title: t.leaveRequestedTitle, body: lines.join("\n") };
+  }
+  const lines = [
+    payload.cancelled_by_driver === true
+      ? t.leaveCancelledByDriver(driver, type, period)
+      : t.leaveCancelledForDriver(text(payload.cancelled_by_name), type, period),
+  ];
+  const reason = text(payload.cancel_reason);
+  if (reason) {
+    lines.push(t.reason(reason));
+  }
+  return { title: t.leaveCancelledTitle, body: lines.join("\n") };
+}
+
 export async function deliver(notification: Notification): Promise<Outcome> {
   const t = templatesFor(notification.recipient_language);
   const language = notification.recipient_language || "en";
   const payload = notification.payload;
+
+  const leave = leaveMessage(notification, language);
+  if (leave) {
+    if (notification.channel === "whatsapp") {
+      if (!notification.whatsapp_number) {
+        return { result: "skipped", error: "no whatsapp number" };
+      }
+      return await sendWhatsApp(notification.whatsapp_number, `Chauffy: ${leave.body}`);
+    }
+    if (notification.push_tokens.length === 0) {
+      return { result: "skipped", error: "no push token" };
+    }
+    return await sendPush(notification.push_tokens, leave.title, leave.body, {
+      event: notification.event,
+      leave_request_id: text(payload.leave_request_id),
+    });
+  }
 
   const driverEvent = notification.event === "driver_arrived"
     ? { at: text(payload.arrived_at), message: t.driverArrived }

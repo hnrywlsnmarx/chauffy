@@ -1,14 +1,21 @@
 import 'dart:async';
 
+import 'package:chauffy/data/attachment_picker.dart';
 import 'package:chauffy/data/location_service.dart';
 import 'package:chauffy/data/models/attendance.dart';
+import 'package:chauffy/data/models/attendance_day.dart';
+import 'package:chauffy/data/models/leave.dart';
+import 'package:chauffy/data/models/leave_attachment.dart';
 import 'package:chauffy/data/models/location_fix.dart';
 import 'package:chauffy/data/models/pickup_arrival.dart';
 import 'package:chauffy/data/models/pickup_request.dart';
 import 'package:chauffy/data/models/profile.dart';
 import 'package:chauffy/data/models/shift.dart';
+import 'package:chauffy/data/models/work_calendar.dart';
 import 'package:chauffy/data/repositories/attendance_repository.dart';
 import 'package:chauffy/data/repositories/auth_repository.dart';
+import 'package:chauffy/data/repositories/calendar_repository.dart';
+import 'package:chauffy/data/repositories/leave_repository.dart';
 import 'package:chauffy/data/repositories/pickup_repository.dart';
 import 'package:chauffy/data/repositories/profile_repository.dart';
 import 'package:chauffy/data/repositories/settings_repository.dart';
@@ -238,15 +245,34 @@ class FakeSettingsRepository implements SettingsRepository {
 }
 
 class FakeAttendanceRepository implements AttendanceRepository {
-  FakeAttendanceRepository({this.today});
+  FakeAttendanceRepository({this.today, List<AttendanceDay>? days})
+    : days = [...?days];
 
   Attendance? today;
   Object? nextError;
+  final List<AttendanceDay> days;
   final clockIns = <String>[];
   final clockOuts = <String>[];
+  final summaryRanges = <(DateTime, DateTime)>[];
+  DateTime? firstWorkDate;
+
+  @override
+  Future<DateTime?> fetchFirstWorkDate(String driverId, DateTime since) async {
+    final first = firstWorkDate;
+    return first == null || first.isBefore(since) ? null : first;
+  }
 
   @override
   Future<Attendance?> fetchToday(String driverId) async => today;
+
+  @override
+  Future<List<AttendanceDay>> fetchSummary(DateTime from, DateTime to) async {
+    summaryRanges.add((from, to));
+    return [
+      for (final day in days)
+        if (!day.workDate.isBefore(from) && !day.workDate.isAfter(to)) day,
+    ];
+  }
 
   @override
   Future<Attendance> clockIn({
@@ -284,5 +310,153 @@ class FakeAttendanceRepository implements AttendanceRepository {
       nextError = null;
       throw error;
     }
+  }
+}
+
+typedef LeaveCall = ({
+  String requestId,
+  String leaveTypeId,
+  DateTime startDate,
+  DateTime endDate,
+  String? reason,
+  LeaveAttachment? attachment,
+});
+
+class FakeLeaveRepository implements LeaveRepository {
+  FakeLeaveRepository({List<LeaveType>? types, List<LeaveRequest>? leaves})
+    : types = [...?types],
+      leaves = [...?leaves];
+
+  final List<LeaveType> types;
+  final List<LeaveRequest> leaves;
+  Object? nextError;
+  final requests = <LeaveCall>[];
+  final cancels = <(String, String?)>[];
+
+  @override
+  Future<List<LeaveType>> fetchTypes() async => [...types];
+
+  @override
+  Future<List<LeaveRequest>> fetchMine(String driverId) async => [...leaves];
+
+  @override
+  Future<List<LeaveRequest>> fetchActiveBetween(
+    String driverId,
+    DateTime from,
+    DateTime to,
+  ) async => [
+    for (final leave in leaves)
+      if (leave.isActive &&
+          !leave.startDate.isAfter(to) &&
+          !leave.endDate.isBefore(from))
+        leave,
+  ];
+
+  @override
+  Future<void> requestLeave({
+    required String requestId,
+    required String leaveTypeId,
+    required DateTime startDate,
+    required DateTime endDate,
+    String? reason,
+    LeaveAttachment? attachment,
+  }) async {
+    requests.add((
+      requestId: requestId,
+      leaveTypeId: leaveTypeId,
+      startDate: startDate,
+      endDate: endDate,
+      reason: reason,
+      attachment: attachment,
+    ));
+    _throwIfNeeded();
+    final type = types.firstWhere((type) => type.id == leaveTypeId);
+    leaves.insert(
+      0,
+      LeaveRequest(
+        id: requestId,
+        driverId: 'user-1',
+        typeCode: type.code,
+        typeNames: type.names,
+        startDate: startDate,
+        endDate: endDate,
+        reason: reason,
+        attachmentPath: attachment == null
+            ? null
+            : 'user-1/$requestId/${attachment.name}',
+        attachmentName: attachment?.name,
+        attachmentMime: attachment?.mimeType,
+        status: LeaveStatus.active,
+        createdAt: DateTime.utc(2026, 12, 17, 3),
+        driverCanCancel: true,
+      ),
+    );
+  }
+
+  @override
+  Future<String> attachmentUrl(String path) async =>
+      'https://example.test/$path';
+
+  @override
+  Future<void> cancel(String requestId, {String? reason}) async {
+    cancels.add((requestId, reason));
+    _throwIfNeeded();
+    final index = leaves.indexWhere((leave) => leave.id == requestId);
+    final leave = leaves[index];
+    leaves[index] = LeaveRequest(
+      id: leave.id,
+      driverId: leave.driverId,
+      typeCode: leave.typeCode,
+      typeNames: leave.typeNames,
+      startDate: leave.startDate,
+      endDate: leave.endDate,
+      reason: leave.reason,
+      status: LeaveStatus.cancelled,
+      createdAt: leave.createdAt,
+      cancelledAt: DateTime.utc(2026, 12, 17, 4),
+      cancelledById: leave.driverId,
+      cancelReason: reason,
+    );
+  }
+
+  void _throwIfNeeded() {
+    if (nextError case final error?) {
+      nextError = null;
+      throw error;
+    }
+  }
+}
+
+class FakeCalendarRepository implements CalendarRepository {
+  FakeCalendarRepository([WorkCalendar? calendar])
+    : calendar = calendar ?? WorkCalendar();
+
+  WorkCalendar calendar;
+
+  @override
+  Future<WorkCalendar> fetchCalendar(DateTime from, DateTime to) async =>
+      calendar;
+}
+
+class FakeAttachmentPicker implements AttachmentPicker {
+  FakeAttachmentPicker({PickResult? photo, PickResult? file})
+    : photo = photo ?? const PickCancelled(),
+      file = file ?? const PickCancelled();
+
+  PickResult photo;
+  PickResult file;
+  int photoCalls = 0;
+  int fileCalls = 0;
+
+  @override
+  Future<PickResult> takePhoto() async {
+    photoCalls++;
+    return photo;
+  }
+
+  @override
+  Future<PickResult> chooseFile() async {
+    fileCalls++;
+    return file;
   }
 }

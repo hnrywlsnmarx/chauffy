@@ -191,6 +191,8 @@ void main() {
       settings: FakeSettingsRepository({
         'trip_log': false,
         'attendance': false,
+        'attendance_summary': false,
+        'leave': false,
       }),
     ).pump(tester, readySession(AppRole.driver));
 

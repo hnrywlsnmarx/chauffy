@@ -364,5 +364,289 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noFeaturesBody =>
-      'Ask the admin to turn on Attendance or Trip Log. Pull down to refresh.';
+      'Ask the admin to turn on a feature. Pull down to refresh.';
+
+  @override
+  String get navSummary => 'Summary';
+
+  @override
+  String get navLeave => 'Leave';
+
+  @override
+  String get attendanceSummaryTitle => 'Attendance Summary';
+
+  @override
+  String get summaryPreviousMonth => 'Previous month';
+
+  @override
+  String get summaryNextMonth => 'Next month';
+
+  @override
+  String get summaryFilterAll => 'All';
+
+  @override
+  String get summaryFilterComplete => 'Complete';
+
+  @override
+  String get summaryFilterIncomplete => 'Incomplete';
+
+  @override
+  String get summaryEmpty => 'No attendance or leave this month.';
+
+  @override
+  String get summaryEmptyFiltered => 'Nothing matches this filter.';
+
+  @override
+  String get summaryStateOpen => 'Still clocked in';
+
+  @override
+  String get summaryStateIncomplete => 'No clock-out';
+
+  @override
+  String summaryWorked(String duration) {
+    return 'Work $duration';
+  }
+
+  @override
+  String summaryOvertime(String duration) {
+    return 'Overtime $duration';
+  }
+
+  @override
+  String get summaryWeekend => 'Weekend';
+
+  @override
+  String summaryOnLeave(String type) {
+    return 'On leave: $type';
+  }
+
+  @override
+  String get summaryOffline => 'Recorded offline';
+
+  @override
+  String get leaveTitle => 'Leave';
+
+  @override
+  String get leaveTabRequest => 'Leave Request';
+
+  @override
+  String get leaveTabMine => 'My Leave';
+
+  @override
+  String get leaveTypeLabel => 'Leave type';
+
+  @override
+  String get leaveTypeRequired => 'Choose a leave type.';
+
+  @override
+  String get leaveStartLabel => 'Start date';
+
+  @override
+  String get leaveEndLabel => 'End date';
+
+  @override
+  String get leaveDateRequired => 'Choose a date.';
+
+  @override
+  String leaveEarliestStart(String date) {
+    return 'Can start from $date.';
+  }
+
+  @override
+  String get leaveReasonLabel => 'Reason';
+
+  @override
+  String get leaveReasonHint => 'Write the reason for your leave';
+
+  @override
+  String get leaveReasonRequired => 'Write a reason.';
+
+  @override
+  String get leaveSubmit => 'Submit request';
+
+  @override
+  String get leaveSubmitted => 'Leave request submitted.';
+
+  @override
+  String leaveDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveNoTypes => 'No leave types are available. Contact the admin.';
+
+  @override
+  String get myLeaveEmpty => 'You have no leave requests yet.';
+
+  @override
+  String get leaveStatusActive => 'Active';
+
+  @override
+  String get leaveStatusCancelled => 'Cancelled';
+
+  @override
+  String leaveCancelledBy(String name) {
+    return 'Cancelled by $name';
+  }
+
+  @override
+  String get leaveCancelledByYou => 'Cancelled by you';
+
+  @override
+  String leaveReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get leaveCancelButton => 'Cancel leave';
+
+  @override
+  String get leaveCancelTitle => 'Cancel this leave?';
+
+  @override
+  String get leaveCancelBody => 'The director will be notified.';
+
+  @override
+  String get leaveCancelReasonLabel => 'Reason (optional)';
+
+  @override
+  String get leaveKeep => 'Keep leave';
+
+  @override
+  String get leaveCancelDone => 'Leave cancelled.';
+
+  @override
+  String get leaveCancelLocked =>
+      'This leave has started, so it can no longer be cancelled here.';
+
+  @override
+  String get actionErrorReasonRequired => 'Write a reason.';
+
+  @override
+  String get actionErrorReasonTooLong =>
+      'The reason is too long (max 500 characters).';
+
+  @override
+  String get actionErrorLeaveEndBeforeStart =>
+      'The end date must be on or after the start date.';
+
+  @override
+  String get actionErrorLeaveTooLong =>
+      'One request can cover at most 60 days.';
+
+  @override
+  String get actionErrorLeaveNoWorkingDays =>
+      'The selected dates have no working days.';
+
+  @override
+  String get actionErrorLeaveStartTooEarly =>
+      'This leave type can\'t start on that date.';
+
+  @override
+  String get actionErrorLeaveTooFarAhead =>
+      'Leave can be requested at most one year ahead.';
+
+  @override
+  String get actionErrorLeaveTypeUnavailable =>
+      'This leave type is no longer available.';
+
+  @override
+  String get actionErrorLeaveOverlap =>
+      'You already have leave on those dates.';
+
+  @override
+  String get actionErrorLeaveAlreadyStarted =>
+      'This leave has started and can no longer be cancelled.';
+
+  @override
+  String get summaryBreakdownTitle => 'Summary';
+
+  @override
+  String get summaryBreakdownShow => 'Show';
+
+  @override
+  String get summaryBreakdownHide => 'Hide';
+
+  @override
+  String get summaryGroupAttendance => 'Attendance';
+
+  @override
+  String get summaryGroupHours => 'Working hours';
+
+  @override
+  String get summaryGroupOvertime => 'Overtime';
+
+  @override
+  String get summaryGroupOverall => 'Overall';
+
+  @override
+  String get summaryGroupLeaveResting => 'Leave & resting';
+
+  @override
+  String get summaryBucketRegular => 'Regular day';
+
+  @override
+  String get summaryBucketSaturday => 'Saturday';
+
+  @override
+  String get summaryBucketSundayHoliday => 'Sunday / public holiday';
+
+  @override
+  String get summaryLeave => 'Leave';
+
+  @override
+  String get summaryLeaveNote => 'Days of active leave this month';
+
+  @override
+  String get summaryResting => 'Resting';
+
+  @override
+  String get summaryRestingNote =>
+      'Working days without attendance or leave, up to yesterday';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get leaveAttachmentLabel => 'Attachment';
+
+  @override
+  String get leaveAttachmentRequiredHint =>
+      'Required for this leave type, e.g. a doctor\'s note. JPG, PNG or PDF, max 2 MB.';
+
+  @override
+  String get leaveAttachmentCamera => 'Take photo';
+
+  @override
+  String get leaveAttachmentFile => 'Choose file';
+
+  @override
+  String get leaveAttachmentRemove => 'Remove attachment';
+
+  @override
+  String get leaveAttachmentRequired => 'Add an attachment.';
+
+  @override
+  String get leaveAttachmentTooLarge => 'The file is larger than 2 MB.';
+
+  @override
+  String get leaveAttachmentUnsupported =>
+      'Only JPG, PNG or PDF files are allowed.';
+
+  @override
+  String get leaveAttachmentPickFailed =>
+      'Couldn\'t open the camera or files. Check the app permissions.';
+
+  @override
+  String get leaveAttachmentOpenFailed => 'Couldn\'t open the attachment.';
+
+  @override
+  String get actionErrorAttachmentUpload =>
+      'Couldn\'t upload the attachment. Try again.';
 }

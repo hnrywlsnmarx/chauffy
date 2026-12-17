@@ -19,6 +19,18 @@ enum ActionFailure {
   alreadyClockedIn,
   attendanceDayEnded,
   featureDisabled,
+  reasonRequired,
+  reasonTooLong,
+  leaveEndBeforeStart,
+  leaveTooLong,
+  leaveNoWorkingDays,
+  leaveStartTooEarly,
+  leaveTooFarAhead,
+  leaveTypeUnavailable,
+  leaveOverlap,
+  leaveAlreadyStarted,
+  attachmentRequired,
+  attachmentUploadFailed,
   unknown,
 }
 
@@ -37,11 +49,27 @@ const _codes = {
   'already_clocked_in': ActionFailure.alreadyClockedIn,
   'attendance_day_ended': ActionFailure.attendanceDayEnded,
   'feature_disabled': ActionFailure.featureDisabled,
+  'reason_required': ActionFailure.reasonRequired,
+  'reason_too_long': ActionFailure.reasonTooLong,
+  'leave_end_before_start': ActionFailure.leaveEndBeforeStart,
+  'leave_too_long': ActionFailure.leaveTooLong,
+  'leave_no_working_days': ActionFailure.leaveNoWorkingDays,
+  'leave_start_too_early': ActionFailure.leaveStartTooEarly,
+  'leave_too_far_ahead': ActionFailure.leaveTooFarAhead,
+  'invalid_leave_type': ActionFailure.leaveTypeUnavailable,
+  'leave_overlap': ActionFailure.leaveOverlap,
+  'leave_already_started': ActionFailure.leaveAlreadyStarted,
+  'attachment_required': ActionFailure.attachmentRequired,
+  'invalid_attachment': ActionFailure.attachmentUploadFailed,
+  'attachment_missing': ActionFailure.attachmentUploadFailed,
 };
 
 ActionFailure classifyActionError(Object error) {
   if (error is PostgrestException) {
     return _codes[error.message] ?? ActionFailure.unknown;
+  }
+  if (error is StorageException) {
+    return ActionFailure.attachmentUploadFailed;
   }
   if (error is SocketException ||
       error is TimeoutException ||
@@ -67,6 +95,18 @@ extension ActionFailureMessage on ActionFailure {
     ActionFailure.alreadyClockedIn => l10n.actionErrorAlreadyClockedIn,
     ActionFailure.attendanceDayEnded => l10n.actionErrorAttendanceDayEnded,
     ActionFailure.featureDisabled => l10n.actionErrorFeatureDisabled,
+    ActionFailure.reasonRequired => l10n.actionErrorReasonRequired,
+    ActionFailure.reasonTooLong => l10n.actionErrorReasonTooLong,
+    ActionFailure.leaveEndBeforeStart => l10n.actionErrorLeaveEndBeforeStart,
+    ActionFailure.leaveTooLong => l10n.actionErrorLeaveTooLong,
+    ActionFailure.leaveNoWorkingDays => l10n.actionErrorLeaveNoWorkingDays,
+    ActionFailure.leaveStartTooEarly => l10n.actionErrorLeaveStartTooEarly,
+    ActionFailure.leaveTooFarAhead => l10n.actionErrorLeaveTooFarAhead,
+    ActionFailure.leaveTypeUnavailable => l10n.actionErrorLeaveTypeUnavailable,
+    ActionFailure.leaveOverlap => l10n.actionErrorLeaveOverlap,
+    ActionFailure.leaveAlreadyStarted => l10n.actionErrorLeaveAlreadyStarted,
+    ActionFailure.attachmentRequired => l10n.leaveAttachmentRequired,
+    ActionFailure.attachmentUploadFailed => l10n.actionErrorAttachmentUpload,
     ActionFailure.unknown => l10n.actionErrorUnknown,
   };
 }

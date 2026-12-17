@@ -370,5 +370,289 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get noFeaturesBody =>
-      'Chiedi all\'amministratore di attivare Presenze o Registro viaggi. Trascina in basso per aggiornare.';
+      'Chiedi all\'amministratore di attivare una funzione. Trascina in basso per aggiornare.';
+
+  @override
+  String get navSummary => 'Riepilogo';
+
+  @override
+  String get navLeave => 'Assenze';
+
+  @override
+  String get attendanceSummaryTitle => 'Riepilogo presenze';
+
+  @override
+  String get summaryPreviousMonth => 'Mese precedente';
+
+  @override
+  String get summaryNextMonth => 'Mese successivo';
+
+  @override
+  String get summaryFilterAll => 'Tutti';
+
+  @override
+  String get summaryFilterComplete => 'Completi';
+
+  @override
+  String get summaryFilterIncomplete => 'Incompleti';
+
+  @override
+  String get summaryEmpty => 'Nessuna presenza o assenza in questo mese.';
+
+  @override
+  String get summaryEmptyFiltered => 'Nessun risultato per questo filtro.';
+
+  @override
+  String get summaryStateOpen => 'Ancora in servizio';
+
+  @override
+  String get summaryStateIncomplete => 'Uscita mancante';
+
+  @override
+  String summaryWorked(String duration) {
+    return 'Lavoro $duration';
+  }
+
+  @override
+  String summaryOvertime(String duration) {
+    return 'Straordinario $duration';
+  }
+
+  @override
+  String get summaryWeekend => 'Fine settimana';
+
+  @override
+  String summaryOnLeave(String type) {
+    return 'In assenza: $type';
+  }
+
+  @override
+  String get summaryOffline => 'Registrato offline';
+
+  @override
+  String get leaveTitle => 'Assenze';
+
+  @override
+  String get leaveTabRequest => 'Richiesta';
+
+  @override
+  String get leaveTabMine => 'Le mie assenze';
+
+  @override
+  String get leaveTypeLabel => 'Tipo di assenza';
+
+  @override
+  String get leaveTypeRequired => 'Scegli un tipo di assenza.';
+
+  @override
+  String get leaveStartLabel => 'Data di inizio';
+
+  @override
+  String get leaveEndLabel => 'Data di fine';
+
+  @override
+  String get leaveDateRequired => 'Scegli una data.';
+
+  @override
+  String leaveEarliestStart(String date) {
+    return 'Può iniziare dal $date.';
+  }
+
+  @override
+  String get leaveReasonLabel => 'Motivo';
+
+  @override
+  String get leaveReasonHint => 'Scrivi il motivo dell\'assenza';
+
+  @override
+  String get leaveReasonRequired => 'Scrivi un motivo.';
+
+  @override
+  String get leaveSubmit => 'Invia richiesta';
+
+  @override
+  String get leaveSubmitted => 'Richiesta inviata.';
+
+  @override
+  String leaveDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giorni',
+      one: '1 giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveNoTypes =>
+      'Nessun tipo di assenza disponibile. Contatta l\'amministratore.';
+
+  @override
+  String get myLeaveEmpty => 'Non hai ancora richieste di assenza.';
+
+  @override
+  String get leaveStatusActive => 'Attiva';
+
+  @override
+  String get leaveStatusCancelled => 'Annullata';
+
+  @override
+  String leaveCancelledBy(String name) {
+    return 'Annullata da $name';
+  }
+
+  @override
+  String get leaveCancelledByYou => 'Annullata da te';
+
+  @override
+  String leaveReasonLine(String reason) {
+    return 'Motivo: $reason';
+  }
+
+  @override
+  String get leaveCancelButton => 'Annulla assenza';
+
+  @override
+  String get leaveCancelTitle => 'Annullare questa assenza?';
+
+  @override
+  String get leaveCancelBody => 'Il direttore riceverà una notifica.';
+
+  @override
+  String get leaveCancelReasonLabel => 'Motivo (facoltativo)';
+
+  @override
+  String get leaveKeep => 'Mantieni';
+
+  @override
+  String get leaveCancelDone => 'Assenza annullata.';
+
+  @override
+  String get leaveCancelLocked =>
+      'L\'assenza è già iniziata e non può più essere annullata qui.';
+
+  @override
+  String get actionErrorReasonRequired => 'Scrivi un motivo.';
+
+  @override
+  String get actionErrorReasonTooLong =>
+      'Il motivo è troppo lungo (max 500 caratteri).';
+
+  @override
+  String get actionErrorLeaveEndBeforeStart =>
+      'La data di fine non può precedere quella di inizio.';
+
+  @override
+  String get actionErrorLeaveTooLong =>
+      'Una richiesta può coprire al massimo 60 giorni.';
+
+  @override
+  String get actionErrorLeaveNoWorkingDays =>
+      'Le date selezionate non contengono giorni lavorativi.';
+
+  @override
+  String get actionErrorLeaveStartTooEarly =>
+      'Questo tipo di assenza non può iniziare in quella data.';
+
+  @override
+  String get actionErrorLeaveTooFarAhead =>
+      'L\'assenza si può richiedere al massimo con un anno di anticipo.';
+
+  @override
+  String get actionErrorLeaveTypeUnavailable =>
+      'Questo tipo di assenza non è più disponibile.';
+
+  @override
+  String get actionErrorLeaveOverlap => 'Hai già un\'assenza in quelle date.';
+
+  @override
+  String get actionErrorLeaveAlreadyStarted =>
+      'Questa assenza è già iniziata e non può più essere annullata.';
+
+  @override
+  String get summaryBreakdownTitle => 'Riepilogo';
+
+  @override
+  String get summaryBreakdownShow => 'Mostra';
+
+  @override
+  String get summaryBreakdownHide => 'Nascondi';
+
+  @override
+  String get summaryGroupAttendance => 'Presenze';
+
+  @override
+  String get summaryGroupHours => 'Ore di lavoro';
+
+  @override
+  String get summaryGroupOvertime => 'Straordinario';
+
+  @override
+  String get summaryGroupOverall => 'Complessivo';
+
+  @override
+  String get summaryGroupLeaveResting => 'Ferie e riposo';
+
+  @override
+  String get summaryBucketRegular => 'Giorno feriale';
+
+  @override
+  String get summaryBucketSaturday => 'Sabato';
+
+  @override
+  String get summaryBucketSundayHoliday => 'Domenica / festivi';
+
+  @override
+  String get summaryLeave => 'Ferie';
+
+  @override
+  String get summaryLeaveNote => 'Giorni di ferie attive questo mese';
+
+  @override
+  String get summaryResting => 'Riposo';
+
+  @override
+  String get summaryRestingNote =>
+      'Giorni lavorativi senza presenza né ferie, fino a ieri';
+
+  @override
+  String get close => 'Chiudi';
+
+  @override
+  String get leaveAttachmentLabel => 'Allegato';
+
+  @override
+  String get leaveAttachmentRequiredHint =>
+      'Obbligatorio per questo tipo di assenza, ad es. un certificato medico. JPG, PNG o PDF, max 2 MB.';
+
+  @override
+  String get leaveAttachmentCamera => 'Scatta foto';
+
+  @override
+  String get leaveAttachmentFile => 'Scegli file';
+
+  @override
+  String get leaveAttachmentRemove => 'Rimuovi allegato';
+
+  @override
+  String get leaveAttachmentRequired => 'Aggiungi un allegato.';
+
+  @override
+  String get leaveAttachmentTooLarge => 'Il file supera i 2 MB.';
+
+  @override
+  String get leaveAttachmentUnsupported =>
+      'Sono ammessi solo file JPG, PNG o PDF.';
+
+  @override
+  String get leaveAttachmentPickFailed =>
+      'Impossibile aprire la fotocamera o i file. Controlla i permessi dell\'app.';
+
+  @override
+  String get leaveAttachmentOpenFailed => 'Impossibile aprire l\'allegato.';
+
+  @override
+  String get actionErrorAttachmentUpload =>
+      'Caricamento dell\'allegato non riuscito. Riprova.';
 }

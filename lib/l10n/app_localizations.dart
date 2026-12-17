@@ -736,8 +736,506 @@ abstract class AppLocalizations {
   /// No description provided for @noFeaturesBody.
   ///
   /// In en, this message translates to:
-  /// **'Ask the admin to turn on Attendance or Trip Log. Pull down to refresh.'**
+  /// **'Ask the admin to turn on a feature. Pull down to refresh.'**
   String get noFeaturesBody;
+
+  /// No description provided for @navSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get navSummary;
+
+  /// No description provided for @navLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get navLeave;
+
+  /// No description provided for @attendanceSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Summary'**
+  String get attendanceSummaryTitle;
+
+  /// No description provided for @summaryPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get summaryPreviousMonth;
+
+  /// No description provided for @summaryNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get summaryNextMonth;
+
+  /// No description provided for @summaryFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get summaryFilterAll;
+
+  /// No description provided for @summaryFilterComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get summaryFilterComplete;
+
+  /// No description provided for @summaryFilterIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get summaryFilterIncomplete;
+
+  /// No description provided for @summaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No attendance or leave this month.'**
+  String get summaryEmpty;
+
+  /// No description provided for @summaryEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches this filter.'**
+  String get summaryEmptyFiltered;
+
+  /// No description provided for @summaryStateOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Still clocked in'**
+  String get summaryStateOpen;
+
+  /// No description provided for @summaryStateIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'No clock-out'**
+  String get summaryStateIncomplete;
+
+  /// No description provided for @summaryWorked.
+  ///
+  /// In en, this message translates to:
+  /// **'Work {duration}'**
+  String summaryWorked(String duration);
+
+  /// No description provided for @summaryOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime {duration}'**
+  String summaryOvertime(String duration);
+
+  /// No description provided for @summaryWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get summaryWeekend;
+
+  /// No description provided for @summaryOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave: {type}'**
+  String summaryOnLeave(String type);
+
+  /// No description provided for @summaryOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded offline'**
+  String get summaryOffline;
+
+  /// No description provided for @leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leaveTitle;
+
+  /// No description provided for @leaveTabRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave Request'**
+  String get leaveTabRequest;
+
+  /// No description provided for @leaveTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My Leave'**
+  String get leaveTabMine;
+
+  /// No description provided for @leaveTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave type'**
+  String get leaveTypeLabel;
+
+  /// No description provided for @leaveTypeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a leave type.'**
+  String get leaveTypeRequired;
+
+  /// No description provided for @leaveStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get leaveStartLabel;
+
+  /// No description provided for @leaveEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get leaveEndLabel;
+
+  /// No description provided for @leaveDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date.'**
+  String get leaveDateRequired;
+
+  /// No description provided for @leaveEarliestStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Can start from {date}.'**
+  String leaveEarliestStart(String date);
+
+  /// No description provided for @leaveReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get leaveReasonLabel;
+
+  /// No description provided for @leaveReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason for your leave'**
+  String get leaveReasonHint;
+
+  /// No description provided for @leaveReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get leaveReasonRequired;
+
+  /// No description provided for @leaveSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit request'**
+  String get leaveSubmit;
+
+  /// No description provided for @leaveSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave request submitted.'**
+  String get leaveSubmitted;
+
+  /// No description provided for @leaveDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String leaveDayCount(int count);
+
+  /// No description provided for @leaveNoTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'No leave types are available. Contact the admin.'**
+  String get leaveNoTypes;
+
+  /// No description provided for @myLeaveEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no leave requests yet.'**
+  String get myLeaveEmpty;
+
+  /// No description provided for @leaveStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get leaveStatusActive;
+
+  /// No description provided for @leaveStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get leaveStatusCancelled;
+
+  /// No description provided for @leaveCancelledBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by {name}'**
+  String leaveCancelledBy(String name);
+
+  /// No description provided for @leaveCancelledByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by you'**
+  String get leaveCancelledByYou;
+
+  /// No description provided for @leaveReasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String leaveReasonLine(String reason);
+
+  /// No description provided for @leaveCancelButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel leave'**
+  String get leaveCancelButton;
+
+  /// No description provided for @leaveCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this leave?'**
+  String get leaveCancelTitle;
+
+  /// No description provided for @leaveCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The director will be notified.'**
+  String get leaveCancelBody;
+
+  /// No description provided for @leaveCancelReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get leaveCancelReasonLabel;
+
+  /// No description provided for @leaveKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep leave'**
+  String get leaveKeep;
+
+  /// No description provided for @leaveCancelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave cancelled.'**
+  String get leaveCancelDone;
+
+  /// No description provided for @leaveCancelLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This leave has started, so it can no longer be cancelled here.'**
+  String get leaveCancelLocked;
+
+  /// No description provided for @actionErrorReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a reason.'**
+  String get actionErrorReasonRequired;
+
+  /// No description provided for @actionErrorReasonTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The reason is too long (max 500 characters).'**
+  String get actionErrorReasonTooLong;
+
+  /// No description provided for @actionErrorLeaveEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date must be on or after the start date.'**
+  String get actionErrorLeaveEndBeforeStart;
+
+  /// No description provided for @actionErrorLeaveTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'One request can cover at most 60 days.'**
+  String get actionErrorLeaveTooLong;
+
+  /// No description provided for @actionErrorLeaveNoWorkingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected dates have no working days.'**
+  String get actionErrorLeaveNoWorkingDays;
+
+  /// No description provided for @actionErrorLeaveStartTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'This leave type can\'t start on that date.'**
+  String get actionErrorLeaveStartTooEarly;
+
+  /// No description provided for @actionErrorLeaveTooFarAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave can be requested at most one year ahead.'**
+  String get actionErrorLeaveTooFarAhead;
+
+  /// No description provided for @actionErrorLeaveTypeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This leave type is no longer available.'**
+  String get actionErrorLeaveTypeUnavailable;
+
+  /// No description provided for @actionErrorLeaveOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have leave on those dates.'**
+  String get actionErrorLeaveOverlap;
+
+  /// No description provided for @actionErrorLeaveAlreadyStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'This leave has started and can no longer be cancelled.'**
+  String get actionErrorLeaveAlreadyStarted;
+
+  /// No description provided for @summaryBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get summaryBreakdownTitle;
+
+  /// No description provided for @summaryBreakdownShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get summaryBreakdownShow;
+
+  /// No description provided for @summaryBreakdownHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get summaryBreakdownHide;
+
+  /// No description provided for @summaryGroupAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get summaryGroupAttendance;
+
+  /// No description provided for @summaryGroupHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours'**
+  String get summaryGroupHours;
+
+  /// No description provided for @summaryGroupOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime'**
+  String get summaryGroupOvertime;
+
+  /// No description provided for @summaryGroupOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get summaryGroupOverall;
+
+  /// No description provided for @summaryGroupLeaveResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave & resting'**
+  String get summaryGroupLeaveResting;
+
+  /// No description provided for @summaryBucketRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular day'**
+  String get summaryBucketRegular;
+
+  /// No description provided for @summaryBucketSaturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get summaryBucketSaturday;
+
+  /// No description provided for @summaryBucketSundayHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday / public holiday'**
+  String get summaryBucketSundayHoliday;
+
+  /// No description provided for @summaryLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get summaryLeave;
+
+  /// No description provided for @summaryLeaveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of active leave this month'**
+  String get summaryLeaveNote;
+
+  /// No description provided for @summaryResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting'**
+  String get summaryResting;
+
+  /// No description provided for @summaryRestingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Working days without attendance or leave, up to yesterday'**
+  String get summaryRestingNote;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @leaveAttachmentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment'**
+  String get leaveAttachmentLabel;
+
+  /// No description provided for @leaveAttachmentRequiredHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for this leave type, e.g. a doctor\'s note. JPG, PNG or PDF, max 2 MB.'**
+  String get leaveAttachmentRequiredHint;
+
+  /// No description provided for @leaveAttachmentCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get leaveAttachmentCamera;
+
+  /// No description provided for @leaveAttachmentFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get leaveAttachmentFile;
+
+  /// No description provided for @leaveAttachmentRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove attachment'**
+  String get leaveAttachmentRemove;
+
+  /// No description provided for @leaveAttachmentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an attachment.'**
+  String get leaveAttachmentRequired;
+
+  /// No description provided for @leaveAttachmentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is larger than 2 MB.'**
+  String get leaveAttachmentTooLarge;
+
+  /// No description provided for @leaveAttachmentUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPG, PNG or PDF files are allowed.'**
+  String get leaveAttachmentUnsupported;
+
+  /// No description provided for @leaveAttachmentPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the camera or files. Check the app permissions.'**
+  String get leaveAttachmentPickFailed;
+
+  /// No description provided for @leaveAttachmentOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the attachment.'**
+  String get leaveAttachmentOpenFailed;
+
+  /// No description provided for @actionErrorAttachmentUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload the attachment. Try again.'**
+  String get actionErrorAttachmentUpload;
 }
 
 class _AppLocalizationsDelegate

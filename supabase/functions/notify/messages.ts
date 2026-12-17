@@ -14,6 +14,13 @@ type Templates = {
   pickupCancelledTitle: string;
   pickupCancelledBody: (requester: string) => string;
   note: (note: string) => string;
+  leaveRequestedTitle: string;
+  leaveRequested: (driver: string, type: string, period: string, days: number | null) => string;
+  seeDetails: (url: string) => string;
+  leaveCancelledTitle: string;
+  leaveCancelledByDriver: (driver: string, type: string, period: string) => string;
+  leaveCancelledForDriver: (by: string, type: string, period: string) => string;
+  reason: (reason: string) => string;
 };
 
 const templates: Record<Language, Templates> = {
@@ -37,6 +44,15 @@ const templates: Record<Language, Templates> = {
     pickupCancelledTitle: "Pickup request cancelled",
     pickupCancelledBody: (requester) => `${requester} cancelled the pickup request.`,
     note: (note) => `Note: ${note}`,
+    leaveRequestedTitle: "Leave request",
+    leaveRequested: (driver, type, period, days) =>
+      `${driver} requested ${type} for ${period}` +
+      (days === null ? "" : ` (${days} ${days === 1 ? "day" : "days"})`),
+    seeDetails: (url) => `See the details in ${url}`,
+    leaveCancelledTitle: "Leave cancelled",
+    leaveCancelledByDriver: (driver, type, period) => `${driver} cancelled ${type} for ${period}.`,
+    leaveCancelledForDriver: (by, type, period) => `Your ${type} for ${period} was cancelled by ${by}.`,
+    reason: (reason) => `Reason: ${reason}`,
   },
   id: {
     pickupStarted: (driver, time) => `Chauffy: ${driver} sudah menjemput Anda pukul ${time}.`,
@@ -58,6 +74,14 @@ const templates: Record<Language, Templates> = {
     pickupCancelledTitle: "Permintaan jemput dibatalkan",
     pickupCancelledBody: (requester) => `${requester} membatalkan permintaan jemput.`,
     note: (note) => `Catatan: ${note}`,
+    leaveRequestedTitle: "Pengajuan cuti",
+    leaveRequested: (driver, type, period, days) =>
+      `${driver} mengajukan ${type} untuk ${period}` + (days === null ? "" : ` (${days} hari)`),
+    seeDetails: (url) => `Lihat detailnya di ${url}`,
+    leaveCancelledTitle: "Cuti dibatalkan",
+    leaveCancelledByDriver: (driver, type, period) => `${driver} membatalkan ${type} untuk ${period}.`,
+    leaveCancelledForDriver: (by, type, period) => `${type} Anda untuk ${period} dibatalkan oleh ${by}.`,
+    reason: (reason) => `Alasan: ${reason}`,
   },
   it: {
     pickupStarted: (driver, time) => `Chauffy: ${driver} ti ha preso alle ${time}.`,
@@ -79,6 +103,15 @@ const templates: Record<Language, Templates> = {
     pickupCancelledTitle: "Richiesta di ritiro annullata",
     pickupCancelledBody: (requester) => `${requester} ha annullato la richiesta di ritiro.`,
     note: (note) => `Nota: ${note}`,
+    leaveRequestedTitle: "Richiesta di assenza",
+    leaveRequested: (driver, type, period, days) =>
+      `${driver} ha richiesto ${type} per ${period}` +
+      (days === null ? "" : ` (${days} ${days === 1 ? "giorno" : "giorni"})`),
+    seeDetails: (url) => `Vedi i dettagli su ${url}`,
+    leaveCancelledTitle: "Assenza annullata",
+    leaveCancelledByDriver: (driver, type, period) => `${driver} ha annullato ${type} per ${period}.`,
+    leaveCancelledForDriver: (by, type, period) => `${type} per ${period} è stata annullata da ${by}.`,
+    reason: (reason) => `Motivo: ${reason}`,
   },
 };
 
@@ -93,6 +126,21 @@ export function formatTime(iso: string, language: string, timeZone: string): str
     hour12: false,
     timeZone,
   }).format(new Date(iso));
+}
+
+export function formatDate(isoDate: string, language: string): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat(language, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, day)));
+}
+
+export function formatPeriod(start: string, end: string, language: string): string {
+  const from = formatDate(start, language);
+  return !end || end === start ? from : `${from} - ${formatDate(end, language)}`;
 }
 
 export function placeLabel(name: unknown, lat: unknown, lng: unknown): string | undefined {

@@ -366,5 +366,286 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noFeaturesBody =>
-      'Minta admin menyalakan Absensi atau Log Perjalanan. Tarik ke bawah untuk memuat ulang.';
+      'Minta admin menyalakan salah satu fitur. Tarik ke bawah untuk memuat ulang.';
+
+  @override
+  String get navSummary => 'Rekap';
+
+  @override
+  String get navLeave => 'Cuti';
+
+  @override
+  String get attendanceSummaryTitle => 'Rekap Absensi';
+
+  @override
+  String get summaryPreviousMonth => 'Bulan sebelumnya';
+
+  @override
+  String get summaryNextMonth => 'Bulan berikutnya';
+
+  @override
+  String get summaryFilterAll => 'Semua';
+
+  @override
+  String get summaryFilterComplete => 'Lengkap';
+
+  @override
+  String get summaryFilterIncomplete => 'Belum lengkap';
+
+  @override
+  String get summaryEmpty => 'Tidak ada absensi atau cuti di bulan ini.';
+
+  @override
+  String get summaryEmptyFiltered => 'Tidak ada data untuk filter ini.';
+
+  @override
+  String get summaryStateOpen => 'Belum clock out';
+
+  @override
+  String get summaryStateIncomplete => 'Tidak clock out';
+
+  @override
+  String summaryWorked(String duration) {
+    return 'Kerja $duration';
+  }
+
+  @override
+  String summaryOvertime(String duration) {
+    return 'Lembur $duration';
+  }
+
+  @override
+  String get summaryWeekend => 'Akhir pekan';
+
+  @override
+  String summaryOnLeave(String type) {
+    return 'Cuti: $type';
+  }
+
+  @override
+  String get summaryOffline => 'Tercatat offline';
+
+  @override
+  String get leaveTitle => 'Cuti';
+
+  @override
+  String get leaveTabRequest => 'Ajukan Cuti';
+
+  @override
+  String get leaveTabMine => 'Cuti Saya';
+
+  @override
+  String get leaveTypeLabel => 'Jenis cuti';
+
+  @override
+  String get leaveTypeRequired => 'Pilih jenis cuti.';
+
+  @override
+  String get leaveStartLabel => 'Tanggal mulai';
+
+  @override
+  String get leaveEndLabel => 'Tanggal selesai';
+
+  @override
+  String get leaveDateRequired => 'Pilih tanggal.';
+
+  @override
+  String leaveEarliestStart(String date) {
+    return 'Bisa mulai dari $date.';
+  }
+
+  @override
+  String get leaveReasonLabel => 'Alasan';
+
+  @override
+  String get leaveReasonHint => 'Tulis alasan cuti Anda';
+
+  @override
+  String get leaveReasonRequired => 'Tulis alasannya.';
+
+  @override
+  String get leaveSubmit => 'Ajukan cuti';
+
+  @override
+  String get leaveSubmitted => 'Pengajuan cuti terkirim.';
+
+  @override
+  String leaveDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get leaveNoTypes => 'Belum ada jenis cuti. Hubungi admin.';
+
+  @override
+  String get myLeaveEmpty => 'Belum ada pengajuan cuti.';
+
+  @override
+  String get leaveStatusActive => 'Aktif';
+
+  @override
+  String get leaveStatusCancelled => 'Dibatalkan';
+
+  @override
+  String leaveCancelledBy(String name) {
+    return 'Dibatalkan oleh $name';
+  }
+
+  @override
+  String get leaveCancelledByYou => 'Dibatalkan oleh Anda';
+
+  @override
+  String leaveReasonLine(String reason) {
+    return 'Alasan: $reason';
+  }
+
+  @override
+  String get leaveCancelButton => 'Batalkan cuti';
+
+  @override
+  String get leaveCancelTitle => 'Batalkan cuti ini?';
+
+  @override
+  String get leaveCancelBody => 'Direktur akan diberi tahu.';
+
+  @override
+  String get leaveCancelReasonLabel => 'Alasan (opsional)';
+
+  @override
+  String get leaveKeep => 'Tidak jadi';
+
+  @override
+  String get leaveCancelDone => 'Cuti dibatalkan.';
+
+  @override
+  String get leaveCancelLocked =>
+      'Cuti sudah dimulai, jadi tidak bisa dibatalkan dari sini.';
+
+  @override
+  String get actionErrorReasonRequired => 'Tulis alasannya.';
+
+  @override
+  String get actionErrorReasonTooLong =>
+      'Alasan terlalu panjang (maks. 500 karakter).';
+
+  @override
+  String get actionErrorLeaveEndBeforeStart =>
+      'Tanggal selesai tidak boleh sebelum tanggal mulai.';
+
+  @override
+  String get actionErrorLeaveTooLong => 'Satu pengajuan maksimal 60 hari.';
+
+  @override
+  String get actionErrorLeaveNoWorkingDays =>
+      'Tanggal yang dipilih tidak berisi hari kerja.';
+
+  @override
+  String get actionErrorLeaveStartTooEarly =>
+      'Jenis cuti ini tidak bisa dimulai di tanggal itu.';
+
+  @override
+  String get actionErrorLeaveTooFarAhead =>
+      'Cuti hanya bisa diajukan maksimal 1 tahun ke depan.';
+
+  @override
+  String get actionErrorLeaveTypeUnavailable =>
+      'Jenis cuti ini sudah tidak tersedia.';
+
+  @override
+  String get actionErrorLeaveOverlap =>
+      'Anda sudah punya cuti di tanggal tersebut.';
+
+  @override
+  String get actionErrorLeaveAlreadyStarted =>
+      'Cuti ini sudah dimulai dan tidak bisa dibatalkan lagi.';
+
+  @override
+  String get summaryBreakdownTitle => 'Ringkasan';
+
+  @override
+  String get summaryBreakdownShow => 'Tampilkan';
+
+  @override
+  String get summaryBreakdownHide => 'Sembunyikan';
+
+  @override
+  String get summaryGroupAttendance => 'Absensi';
+
+  @override
+  String get summaryGroupHours => 'Jam kerja';
+
+  @override
+  String get summaryGroupOvertime => 'Overtime';
+
+  @override
+  String get summaryGroupOverall => 'Keseluruhan';
+
+  @override
+  String get summaryGroupLeaveResting => 'Cuti & istirahat';
+
+  @override
+  String get summaryBucketRegular => 'Hari biasa';
+
+  @override
+  String get summaryBucketSaturday => 'Sabtu';
+
+  @override
+  String get summaryBucketSundayHoliday => 'Minggu / libur nasional';
+
+  @override
+  String get summaryLeave => 'Cuti';
+
+  @override
+  String get summaryLeaveNote => 'Hari cuti aktif di bulan ini';
+
+  @override
+  String get summaryResting => 'Istirahat';
+
+  @override
+  String get summaryRestingNote =>
+      'Hari kerja tanpa absen dan tanpa cuti, sampai kemarin';
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String get leaveAttachmentLabel => 'Lampiran';
+
+  @override
+  String get leaveAttachmentRequiredHint =>
+      'Wajib untuk jenis cuti ini, misalnya surat dokter. JPG, PNG, atau PDF, maks. 2 MB.';
+
+  @override
+  String get leaveAttachmentCamera => 'Ambil foto';
+
+  @override
+  String get leaveAttachmentFile => 'Pilih file';
+
+  @override
+  String get leaveAttachmentRemove => 'Hapus lampiran';
+
+  @override
+  String get leaveAttachmentRequired => 'Tambahkan lampiran.';
+
+  @override
+  String get leaveAttachmentTooLarge => 'Ukuran file lebih dari 2 MB.';
+
+  @override
+  String get leaveAttachmentUnsupported => 'Hanya file JPG, PNG, atau PDF.';
+
+  @override
+  String get leaveAttachmentPickFailed =>
+      'Tidak bisa membuka kamera atau file. Periksa izin aplikasi.';
+
+  @override
+  String get leaveAttachmentOpenFailed => 'Lampiran tidak bisa dibuka.';
+
+  @override
+  String get actionErrorAttachmentUpload =>
+      'Lampiran gagal diunggah. Coba lagi.';
 }

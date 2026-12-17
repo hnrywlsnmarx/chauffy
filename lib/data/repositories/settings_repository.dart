@@ -14,6 +14,8 @@ class AppFeatures {
   bool get attendance => isEnabled('attendance');
   bool get pickupRequest => isEnabled('pickup_request');
   bool get tripLog => isEnabled('trip_log');
+  bool get attendanceSummary => isEnabled('attendance_summary');
+  bool get leave => isEnabled('leave');
 }
 
 class SettingsRepository {

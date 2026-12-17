@@ -193,5 +193,137 @@
   "actionErrorAttendanceDayEnded": "That attendance day is over. Clock in again for today.",
   "actionErrorFeatureDisabled": "This feature is turned off. The screen has been updated.",
   "noFeaturesTitle": "No features are turned on",
-  "noFeaturesBody": "Ask the admin to turn on Attendance or Trip Log. Pull down to refresh."
+  "noFeaturesBody": "Ask the admin to turn on a feature. Pull down to refresh.",
+  "navSummary": "Summary",
+  "navLeave": "Leave",
+  "attendanceSummaryTitle": "Attendance Summary",
+  "summaryPreviousMonth": "Previous month",
+  "summaryNextMonth": "Next month",
+  "summaryFilterAll": "All",
+  "summaryFilterComplete": "Complete",
+  "summaryFilterIncomplete": "Incomplete",
+  "summaryEmpty": "No attendance or leave this month.",
+  "summaryEmptyFiltered": "Nothing matches this filter.",
+  "summaryStateOpen": "Still clocked in",
+  "summaryStateIncomplete": "No clock-out",
+  "summaryWorked": "Work {duration}",
+  "@summaryWorked": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryOvertime": "Overtime {duration}",
+  "@summaryOvertime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryWeekend": "Weekend",
+  "summaryOnLeave": "On leave: {type}",
+  "@summaryOnLeave": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryOffline": "Recorded offline",
+  "leaveTitle": "Leave",
+  "leaveTabRequest": "Leave Request",
+  "leaveTabMine": "My Leave",
+  "leaveTypeLabel": "Leave type",
+  "leaveTypeRequired": "Choose a leave type.",
+  "leaveStartLabel": "Start date",
+  "leaveEndLabel": "End date",
+  "leaveDateRequired": "Choose a date.",
+  "leaveEarliestStart": "Can start from {date}.",
+  "@leaveEarliestStart": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveReasonLabel": "Reason",
+  "leaveReasonHint": "Write the reason for your leave",
+  "leaveReasonRequired": "Write a reason.",
+  "leaveSubmit": "Submit request",
+  "leaveSubmitted": "Leave request submitted.",
+  "leaveDayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@leaveDayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leaveNoTypes": "No leave types are available. Contact the admin.",
+  "myLeaveEmpty": "You have no leave requests yet.",
+  "leaveStatusActive": "Active",
+  "leaveStatusCancelled": "Cancelled",
+  "leaveCancelledBy": "Cancelled by {name}",
+  "@leaveCancelledBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCancelledByYou": "Cancelled by you",
+  "leaveReasonLine": "Reason: {reason}",
+  "@leaveReasonLine": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "leaveCancelButton": "Cancel leave",
+  "leaveCancelTitle": "Cancel this leave?",
+  "leaveCancelBody": "The director will be notified.",
+  "leaveCancelReasonLabel": "Reason (optional)",
+  "leaveKeep": "Keep leave",
+  "leaveCancelDone": "Leave cancelled.",
+  "leaveCancelLocked": "This leave has started, so it can no longer be cancelled here.",
+  "actionErrorReasonRequired": "Write a reason.",
+  "actionErrorReasonTooLong": "The reason is too long (max 500 characters).",
+  "actionErrorLeaveEndBeforeStart": "The end date must be on or after the start date.",
+  "actionErrorLeaveTooLong": "One request can cover at most 60 days.",
+  "actionErrorLeaveNoWorkingDays": "The selected dates have no working days.",
+  "actionErrorLeaveStartTooEarly": "This leave type can't start on that date.",
+  "actionErrorLeaveTooFarAhead": "Leave can be requested at most one year ahead.",
+  "actionErrorLeaveTypeUnavailable": "This leave type is no longer available.",
+  "actionErrorLeaveOverlap": "You already have leave on those dates.",
+  "actionErrorLeaveAlreadyStarted": "This leave has started and can no longer be cancelled.",
+  "summaryBreakdownTitle": "Summary",
+  "summaryBreakdownShow": "Show",
+  "summaryBreakdownHide": "Hide",
+  "summaryGroupAttendance": "Attendance",
+  "summaryGroupHours": "Working hours",
+  "summaryGroupOvertime": "Overtime",
+  "summaryGroupOverall": "Overall",
+  "summaryGroupLeaveResting": "Leave & resting",
+  "summaryBucketRegular": "Regular day",
+  "summaryBucketSaturday": "Saturday",
+  "summaryBucketSundayHoliday": "Sunday / public holiday",
+  "summaryLeave": "Leave",
+  "summaryLeaveNote": "Days of active leave this month",
+  "summaryResting": "Resting",
+  "summaryRestingNote": "Working days without attendance or leave, up to yesterday",
+  "close": "Close",
+  "leaveAttachmentLabel": "Attachment",
+  "leaveAttachmentRequiredHint": "Required for this leave type, e.g. a doctor's note. JPG, PNG or PDF, max 2 MB.",
+  "leaveAttachmentCamera": "Take photo",
+  "leaveAttachmentFile": "Choose file",
+  "leaveAttachmentRemove": "Remove attachment",
+  "leaveAttachmentRequired": "Add an attachment.",
+  "leaveAttachmentTooLarge": "The file is larger than 2 MB.",
+  "leaveAttachmentUnsupported": "Only JPG, PNG or PDF files are allowed.",
+  "leaveAttachmentPickFailed": "Couldn't open the camera or files. Check the app permissions.",
+  "leaveAttachmentOpenFailed": "Couldn't open the attachment.",
+  "actionErrorAttachmentUpload": "Couldn't upload the attachment. Try again."
 }
