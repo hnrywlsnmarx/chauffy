@@ -724,19 +724,19 @@ abstract class AppLocalizations {
   /// No description provided for @restButton.
   ///
   /// In en, this message translates to:
-  /// **'Rest'**
+  /// **'Stand by'**
   String get restButton;
 
   /// No description provided for @cancelRestButton.
   ///
   /// In en, this message translates to:
-  /// **'Cancel rest'**
+  /// **'Cancel stand by'**
   String get cancelRestButton;
 
   /// No description provided for @restConfirmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Take today as a rest day?'**
+  /// **'Mark today as stand by?'**
   String get restConfirmTitle;
 
   /// No description provided for @restConfirmBody.
@@ -748,7 +748,7 @@ abstract class AppLocalizations {
   /// No description provided for @cancelRestConfirmTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cancel today\'s rest?'**
+  /// **'Cancel today\'s stand by?'**
   String get cancelRestConfirmTitle;
 
   /// No description provided for @cancelRestConfirmBody.
@@ -760,19 +760,19 @@ abstract class AppLocalizations {
   /// No description provided for @restRecorded.
   ///
   /// In en, this message translates to:
-  /// **'Today is marked as a rest day.'**
+  /// **'Today is marked as stand by.'**
   String get restRecorded;
 
   /// No description provided for @restCancelled.
   ///
   /// In en, this message translates to:
-  /// **'Rest day cancelled.'**
+  /// **'Stand by cancelled.'**
   String get restCancelled;
 
   /// No description provided for @attendanceRestingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Resting today'**
+  /// **'On stand by today'**
   String get attendanceRestingTitle;
 
   /// No description provided for @restedAt.
@@ -784,7 +784,7 @@ abstract class AppLocalizations {
   /// No description provided for @restOnlyWorkingDays.
   ///
   /// In en, this message translates to:
-  /// **'Rest is only available on working days.'**
+  /// **'Stand by is only available on working days.'**
   String get restOnlyWorkingDays;
 
   /// No description provided for @restOnLeaveToday.
@@ -796,13 +796,13 @@ abstract class AppLocalizations {
   /// No description provided for @actionErrorRestedToday.
   ///
   /// In en, this message translates to:
-  /// **'Today is marked as a rest day. Cancel it first to clock in.'**
+  /// **'Today is marked as stand by. Cancel it first to clock in.'**
   String get actionErrorRestedToday;
 
   /// No description provided for @actionErrorRestNotWorkingDay.
   ///
   /// In en, this message translates to:
-  /// **'Rest can only be marked on working days.'**
+  /// **'Stand by can only be marked on working days.'**
   String get actionErrorRestNotWorkingDay;
 
   /// No description provided for @actionErrorRestOnLeave.
@@ -814,13 +814,13 @@ abstract class AppLocalizations {
   /// No description provided for @actionErrorAlreadyRested.
   ///
   /// In en, this message translates to:
-  /// **'Today is already marked as a rest day.'**
+  /// **'Today is already marked as stand by.'**
   String get actionErrorAlreadyRested;
 
   /// No description provided for @actionErrorRestNotToday.
   ///
   /// In en, this message translates to:
-  /// **'Only today\'s rest can be cancelled.'**
+  /// **'Only today\'s stand by can be cancelled.'**
   String get actionErrorRestNotToday;
 
   /// No description provided for @actionErrorAlreadyClockedIn.
@@ -1234,7 +1234,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryGroupLeaveResting.
   ///
   /// In en, this message translates to:
-  /// **'Leave & resting'**
+  /// **'Leave & stand by'**
   String get summaryGroupLeaveResting;
 
   /// No description provided for @summaryBucketRegular.
@@ -1288,13 +1288,13 @@ abstract class AppLocalizations {
   /// No description provided for @summaryResting.
   ///
   /// In en, this message translates to:
-  /// **'Resting'**
+  /// **'Stand by'**
   String get summaryResting;
 
   /// No description provided for @summaryRestingNote.
   ///
   /// In en, this message translates to:
-  /// **'Marked rest days, plus working days without attendance or leave up to yesterday'**
+  /// **'Marked stand by days, plus working days without attendance or leave up to yesterday'**
   String get summaryRestingNote;
 
   /// No description provided for @close.

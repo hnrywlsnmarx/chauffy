@@ -361,33 +361,33 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'orario di inizio verrà registrato adesso.';
 
   @override
-  String get restButton => 'Riposo';
+  String get restButton => 'Stand by';
 
   @override
-  String get cancelRestButton => 'Annulla riposo';
+  String get cancelRestButton => 'Annulla stand by';
 
   @override
-  String get restConfirmTitle => 'Oggi giorno di riposo?';
+  String get restConfirmTitle => 'Oggi in stand by?';
 
   @override
   String get restConfirmBody =>
       'Non potrai registrare l\'entrata oggi se non lo annulli. Il direttore verrà avvisato.';
 
   @override
-  String get cancelRestConfirmTitle => 'Annullare il riposo di oggi?';
+  String get cancelRestConfirmTitle => 'Annullare lo stand by di oggi?';
 
   @override
   String get cancelRestConfirmBody =>
       'Dopo l\'annullamento potrai registrare l\'entrata. Il direttore verrà avvisato.';
 
   @override
-  String get restRecorded => 'Oggi è segnato come giorno di riposo.';
+  String get restRecorded => 'Oggi è segnato come stand by.';
 
   @override
-  String get restCancelled => 'Giorno di riposo annullato.';
+  String get restCancelled => 'Stand by annullato.';
 
   @override
-  String get attendanceRestingTitle => 'Riposo oggi';
+  String get attendanceRestingTitle => 'In stand by oggi';
 
   @override
   String restedAt(String time) {
@@ -396,29 +396,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get restOnlyWorkingDays =>
-      'Il riposo è disponibile solo nei giorni lavorativi.';
+      'Lo stand by è disponibile solo nei giorni lavorativi.';
 
   @override
   String get restOnLeaveToday => 'Oggi sei in assenza.';
 
   @override
   String get actionErrorRestedToday =>
-      'Oggi è un giorno di riposo. Annullalo prima di registrare l\'entrata.';
+      'Oggi è segnato come stand by. Annullalo prima di registrare l\'entrata.';
 
   @override
   String get actionErrorRestNotWorkingDay =>
-      'Il riposo si può segnare solo nei giorni lavorativi.';
+      'Lo stand by si può segnare solo nei giorni lavorativi.';
 
   @override
   String get actionErrorRestOnLeave => 'Oggi sei in assenza.';
 
   @override
-  String get actionErrorAlreadyRested =>
-      'Oggi è già segnato come giorno di riposo.';
+  String get actionErrorAlreadyRested => 'Oggi è già segnato come stand by.';
 
   @override
   String get actionErrorRestNotToday =>
-      'Si può annullare solo il riposo di oggi.';
+      'Si può annullare solo lo stand by di oggi.';
 
   @override
   String get actionErrorAlreadyClockedIn =>
@@ -659,7 +658,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get summaryGroupOverall => 'Complessivo';
 
   @override
-  String get summaryGroupLeaveResting => 'Ferie e riposo';
+  String get summaryGroupLeaveResting => 'Ferie e stand by';
 
   @override
   String get summaryBucketRegular => 'Giorno feriale';
@@ -687,11 +686,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get summaryLeaveNote => 'Giorni di ferie attive questo mese';
 
   @override
-  String get summaryResting => 'Riposo';
+  String get summaryResting => 'Stand by';
 
   @override
   String get summaryRestingNote =>
-      'Giorni di riposo segnati, più i giorni lavorativi senza presenza né ferie fino a ieri';
+      'Giorni di stand by segnati, più i giorni lavorativi senza presenza né ferie fino a ieri';
 
   @override
   String get close => 'Chiudi';

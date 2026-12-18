@@ -354,33 +354,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clockInConfirmBody => 'Your start time will be recorded now.';
 
   @override
-  String get restButton => 'Rest';
+  String get restButton => 'Stand by';
 
   @override
-  String get cancelRestButton => 'Cancel rest';
+  String get cancelRestButton => 'Cancel stand by';
 
   @override
-  String get restConfirmTitle => 'Take today as a rest day?';
+  String get restConfirmTitle => 'Mark today as stand by?';
 
   @override
   String get restConfirmBody =>
       'You cannot clock in today unless you cancel it. The director will be notified.';
 
   @override
-  String get cancelRestConfirmTitle => 'Cancel today\'s rest?';
+  String get cancelRestConfirmTitle => 'Cancel today\'s stand by?';
 
   @override
   String get cancelRestConfirmBody =>
       'You can clock in after cancelling. The director will be notified.';
 
   @override
-  String get restRecorded => 'Today is marked as a rest day.';
+  String get restRecorded => 'Today is marked as stand by.';
 
   @override
-  String get restCancelled => 'Rest day cancelled.';
+  String get restCancelled => 'Stand by cancelled.';
 
   @override
-  String get attendanceRestingTitle => 'Resting today';
+  String get attendanceRestingTitle => 'On stand by today';
 
   @override
   String restedAt(String time) {
@@ -388,28 +388,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get restOnlyWorkingDays => 'Rest is only available on working days.';
+  String get restOnlyWorkingDays =>
+      'Stand by is only available on working days.';
 
   @override
   String get restOnLeaveToday => 'You are on leave today.';
 
   @override
   String get actionErrorRestedToday =>
-      'Today is marked as a rest day. Cancel it first to clock in.';
+      'Today is marked as stand by. Cancel it first to clock in.';
 
   @override
   String get actionErrorRestNotWorkingDay =>
-      'Rest can only be marked on working days.';
+      'Stand by can only be marked on working days.';
 
   @override
   String get actionErrorRestOnLeave => 'You are on leave today.';
 
   @override
-  String get actionErrorAlreadyRested =>
-      'Today is already marked as a rest day.';
+  String get actionErrorAlreadyRested => 'Today is already marked as stand by.';
 
   @override
-  String get actionErrorRestNotToday => 'Only today\'s rest can be cancelled.';
+  String get actionErrorRestNotToday =>
+      'Only today\'s stand by can be cancelled.';
 
   @override
   String get actionErrorAlreadyClockedIn =>
@@ -650,7 +651,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryGroupOverall => 'Overall';
 
   @override
-  String get summaryGroupLeaveResting => 'Leave & resting';
+  String get summaryGroupLeaveResting => 'Leave & stand by';
 
   @override
   String get summaryBucketRegular => 'Regular day';
@@ -678,11 +679,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryLeaveNote => 'Days of active leave this month';
 
   @override
-  String get summaryResting => 'Resting';
+  String get summaryResting => 'Stand by';
 
   @override
   String get summaryRestingNote =>
-      'Marked rest days, plus working days without attendance or leave up to yesterday';
+      'Marked stand by days, plus working days without attendance or leave up to yesterday';
 
   @override
   String get close => 'Close';

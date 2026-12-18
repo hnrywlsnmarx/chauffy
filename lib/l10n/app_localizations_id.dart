@@ -357,33 +357,33 @@ class AppLocalizationsId extends AppLocalizations {
   String get clockInConfirmBody => 'Jam mulai kerja akan dicatat sekarang.';
 
   @override
-  String get restButton => 'Istirahat';
+  String get restButton => 'Stand by';
 
   @override
-  String get cancelRestButton => 'Batalkan istirahat';
+  String get cancelRestButton => 'Batalkan stand by';
 
   @override
-  String get restConfirmTitle => 'Istirahat hari ini?';
+  String get restConfirmTitle => 'Stand by hari ini?';
 
   @override
   String get restConfirmBody =>
       'Anda tidak bisa clock in hari ini kecuali dibatalkan. Direktur akan diberi tahu.';
 
   @override
-  String get cancelRestConfirmTitle => 'Batalkan istirahat hari ini?';
+  String get cancelRestConfirmTitle => 'Batalkan stand by hari ini?';
 
   @override
   String get cancelRestConfirmBody =>
       'Setelah dibatalkan Anda bisa clock in. Direktur akan diberi tahu.';
 
   @override
-  String get restRecorded => 'Hari ini ditandai sebagai hari istirahat.';
+  String get restRecorded => 'Hari ini ditandai sebagai stand by.';
 
   @override
-  String get restCancelled => 'Hari istirahat dibatalkan.';
+  String get restCancelled => 'Stand by dibatalkan.';
 
   @override
-  String get attendanceRestingTitle => 'Istirahat hari ini';
+  String get attendanceRestingTitle => 'Stand by hari ini';
 
   @override
   String restedAt(String time) {
@@ -391,28 +391,28 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get restOnlyWorkingDays => 'Istirahat hanya tersedia di hari kerja.';
+  String get restOnlyWorkingDays => 'Stand by hanya tersedia di hari kerja.';
 
   @override
   String get restOnLeaveToday => 'Anda sedang cuti hari ini.';
 
   @override
   String get actionErrorRestedToday =>
-      'Hari ini ditandai istirahat. Batalkan dulu untuk clock in.';
+      'Hari ini ditandai stand by. Batalkan dulu untuk clock in.';
 
   @override
   String get actionErrorRestNotWorkingDay =>
-      'Istirahat hanya bisa ditandai di hari kerja.';
+      'Stand by hanya bisa ditandai di hari kerja.';
 
   @override
   String get actionErrorRestOnLeave => 'Anda sedang cuti hari ini.';
 
   @override
-  String get actionErrorAlreadyRested => 'Hari ini sudah ditandai istirahat.';
+  String get actionErrorAlreadyRested => 'Hari ini sudah ditandai stand by.';
 
   @override
   String get actionErrorRestNotToday =>
-      'Hanya istirahat hari ini yang bisa dibatalkan.';
+      'Hanya stand by hari ini yang bisa dibatalkan.';
 
   @override
   String get actionErrorAlreadyClockedIn => 'Anda sudah clock in hari ini.';
@@ -650,7 +650,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get summaryGroupOverall => 'Keseluruhan';
 
   @override
-  String get summaryGroupLeaveResting => 'Cuti & istirahat';
+  String get summaryGroupLeaveResting => 'Cuti & stand by';
 
   @override
   String get summaryBucketRegular => 'Hari biasa';
@@ -677,11 +677,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get summaryLeaveNote => 'Hari cuti aktif di bulan ini';
 
   @override
-  String get summaryResting => 'Istirahat';
+  String get summaryResting => 'Stand by';
 
   @override
   String get summaryRestingNote =>
-      'Hari istirahat yang ditandai, ditambah hari kerja tanpa absen dan tanpa cuti sampai kemarin';
+      'Hari stand by yang ditandai, ditambah hari kerja tanpa absen dan tanpa cuti sampai kemarin';
 
   @override
   String get close => 'Tutup';
