@@ -21,6 +21,10 @@ type Templates = {
   leaveCancelledByDriver: (driver: string, type: string, period: string) => string;
   leaveCancelledForDriver: (by: string, type: string, period: string) => string;
   reason: (reason: string) => string;
+  restMarkedTitle: string;
+  restMarked: (driver: string, date: string) => string;
+  restCancelledTitle: string;
+  restCancelled: (driver: string, date: string) => string;
 };
 
 const templates: Record<Language, Templates> = {
@@ -53,6 +57,10 @@ const templates: Record<Language, Templates> = {
     leaveCancelledByDriver: (driver, type, period) => `${driver} cancelled ${type} for ${period}.`,
     leaveCancelledForDriver: (by, type, period) => `Your ${type} for ${period} was cancelled by ${by}.`,
     reason: (reason) => `Reason: ${reason}`,
+    restMarkedTitle: "Driver is resting today",
+    restMarked: (driver, date) => `${driver} marked ${date} as a rest day.`,
+    restCancelledTitle: "Rest day cancelled",
+    restCancelled: (driver, date) => `${driver} cancelled the rest day for ${date}.`,
   },
   id: {
     pickupStarted: (driver, time) => `Chauffy: ${driver} sudah menjemput Anda pukul ${time}.`,
@@ -82,6 +90,10 @@ const templates: Record<Language, Templates> = {
     leaveCancelledByDriver: (driver, type, period) => `${driver} membatalkan ${type} untuk ${period}.`,
     leaveCancelledForDriver: (by, type, period) => `${type} Anda untuk ${period} dibatalkan oleh ${by}.`,
     reason: (reason) => `Alasan: ${reason}`,
+    restMarkedTitle: "Driver istirahat hari ini",
+    restMarked: (driver, date) => `${driver} menandai ${date} sebagai hari istirahat.`,
+    restCancelledTitle: "Hari istirahat dibatalkan",
+    restCancelled: (driver, date) => `${driver} membatalkan hari istirahat ${date}.`,
   },
   it: {
     pickupStarted: (driver, time) => `Chauffy: ${driver} ti ha preso alle ${time}.`,
@@ -112,6 +124,10 @@ const templates: Record<Language, Templates> = {
     leaveCancelledByDriver: (driver, type, period) => `${driver} ha annullato ${type} per ${period}.`,
     leaveCancelledForDriver: (by, type, period) => `${type} per ${period} è stata annullata da ${by}.`,
     reason: (reason) => `Motivo: ${reason}`,
+    restMarkedTitle: "L'autista è a riposo oggi",
+    restMarked: (driver, date) => `${driver} ha segnato ${date} come giorno di riposo.`,
+    restCancelledTitle: "Giorno di riposo annullato",
+    restCancelled: (driver, date) => `${driver} ha annullato il giorno di riposo del ${date}.`,
   },
 };
 

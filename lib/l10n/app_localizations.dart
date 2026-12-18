@@ -709,6 +709,120 @@ abstract class AppLocalizations {
   /// **'You can clock in only once a day.'**
   String get clockOutConfirmBody;
 
+  /// No description provided for @clockInConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock in now?'**
+  String get clockInConfirmTitle;
+
+  /// No description provided for @clockInConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your start time will be recorded now.'**
+  String get clockInConfirmBody;
+
+  /// No description provided for @restButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get restButton;
+
+  /// No description provided for @cancelRestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel rest'**
+  String get cancelRestButton;
+
+  /// No description provided for @restConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take today as a rest day?'**
+  String get restConfirmTitle;
+
+  /// No description provided for @restConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot clock in today unless you cancel it. The director will be notified.'**
+  String get restConfirmBody;
+
+  /// No description provided for @cancelRestConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel today\'s rest?'**
+  String get cancelRestConfirmTitle;
+
+  /// No description provided for @cancelRestConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can clock in after cancelling. The director will be notified.'**
+  String get cancelRestConfirmBody;
+
+  /// No description provided for @restRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is marked as a rest day.'**
+  String get restRecorded;
+
+  /// No description provided for @restCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day cancelled.'**
+  String get restCancelled;
+
+  /// No description provided for @attendanceRestingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting today'**
+  String get attendanceRestingTitle;
+
+  /// No description provided for @restedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked at {time}'**
+  String restedAt(String time);
+
+  /// No description provided for @restOnlyWorkingDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest is only available on working days.'**
+  String get restOnlyWorkingDays;
+
+  /// No description provided for @restOnLeaveToday.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on leave today.'**
+  String get restOnLeaveToday;
+
+  /// No description provided for @actionErrorRestedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is marked as a rest day. Cancel it first to clock in.'**
+  String get actionErrorRestedToday;
+
+  /// No description provided for @actionErrorRestNotWorkingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest can only be marked on working days.'**
+  String get actionErrorRestNotWorkingDay;
+
+  /// No description provided for @actionErrorRestOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on leave today.'**
+  String get actionErrorRestOnLeave;
+
+  /// No description provided for @actionErrorAlreadyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is already marked as a rest day.'**
+  String get actionErrorAlreadyRested;
+
+  /// No description provided for @actionErrorRestNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Only today\'s rest can be cancelled.'**
+  String get actionErrorRestNotToday;
+
   /// No description provided for @actionErrorAlreadyClockedIn.
   ///
   /// In en, this message translates to:
@@ -1180,7 +1294,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryRestingNote.
   ///
   /// In en, this message translates to:
-  /// **'Working days without attendance or leave, up to yesterday'**
+  /// **'Marked rest days, plus working days without attendance or leave up to yesterday'**
   String get summaryRestingNote;
 
   /// No description provided for @close.

@@ -121,21 +121,28 @@ int restingDays({
   required WorkCalendar calendar,
   required Set<DateTime> attended,
   required Set<DateTime> onLeave,
+  Set<DateTime> rested = const {},
+  DateTime? restedTo,
 }) {
-  if (firstWorkDate == null) {
-    return 0;
-  }
-  var date = firstWorkDate.isAfter(from) ? firstWorkDate : from;
-  var count = 0;
-  while (!date.isAfter(to)) {
-    if (calendar.isWorkingDay(date) &&
-        !attended.contains(date) &&
-        !onLeave.contains(date)) {
-      count++;
+  final resting = <DateTime>{
+    for (final date in rested)
+      if (_inRange(date, from, restedTo ?? to) &&
+          !attended.contains(date) &&
+          !onLeave.contains(date))
+        date,
+  };
+  if (firstWorkDate != null) {
+    var date = firstWorkDate.isAfter(from) ? firstWorkDate : from;
+    while (!date.isAfter(to)) {
+      if (calendar.isWorkingDay(date) &&
+          !attended.contains(date) &&
+          !onLeave.contains(date)) {
+        resting.add(date);
+      }
+      date = addDays(date, 1);
     }
-    date = addDays(date, 1);
   }
-  return count;
+  return resting.length;
 }
 
 SummaryData buildSummary({
@@ -146,6 +153,7 @@ SummaryData buildSummary({
   required DateTime today,
   required DateTime now,
   DateTime? firstWorkDate,
+  Set<DateTime> restDates = const {},
 }) {
   final from = monthStart(month);
   final to = monthEnd(month);
@@ -207,6 +215,8 @@ SummaryData buildSummary({
         calendar: calendar,
         attended: attended,
         onLeave: onLeaveAnyDay,
+        rested: restDates,
+        restedTo: today.isAfter(to) ? to : today,
       ),
     ),
   );

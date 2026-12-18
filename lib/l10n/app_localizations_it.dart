@@ -354,6 +354,73 @@ class AppLocalizationsIt extends AppLocalizations {
       'L\'entrata si può registrare una sola volta al giorno.';
 
   @override
+  String get clockInConfirmTitle => 'Registrare l\'entrata ora?';
+
+  @override
+  String get clockInConfirmBody =>
+      'L\'orario di inizio verrà registrato adesso.';
+
+  @override
+  String get restButton => 'Riposo';
+
+  @override
+  String get cancelRestButton => 'Annulla riposo';
+
+  @override
+  String get restConfirmTitle => 'Oggi giorno di riposo?';
+
+  @override
+  String get restConfirmBody =>
+      'Non potrai registrare l\'entrata oggi se non lo annulli. Il direttore verrà avvisato.';
+
+  @override
+  String get cancelRestConfirmTitle => 'Annullare il riposo di oggi?';
+
+  @override
+  String get cancelRestConfirmBody =>
+      'Dopo l\'annullamento potrai registrare l\'entrata. Il direttore verrà avvisato.';
+
+  @override
+  String get restRecorded => 'Oggi è segnato come giorno di riposo.';
+
+  @override
+  String get restCancelled => 'Giorno di riposo annullato.';
+
+  @override
+  String get attendanceRestingTitle => 'Riposo oggi';
+
+  @override
+  String restedAt(String time) {
+    return 'Segnato alle $time';
+  }
+
+  @override
+  String get restOnlyWorkingDays =>
+      'Il riposo è disponibile solo nei giorni lavorativi.';
+
+  @override
+  String get restOnLeaveToday => 'Oggi sei in assenza.';
+
+  @override
+  String get actionErrorRestedToday =>
+      'Oggi è un giorno di riposo. Annullalo prima di registrare l\'entrata.';
+
+  @override
+  String get actionErrorRestNotWorkingDay =>
+      'Il riposo si può segnare solo nei giorni lavorativi.';
+
+  @override
+  String get actionErrorRestOnLeave => 'Oggi sei in assenza.';
+
+  @override
+  String get actionErrorAlreadyRested =>
+      'Oggi è già segnato come giorno di riposo.';
+
+  @override
+  String get actionErrorRestNotToday =>
+      'Si può annullare solo il riposo di oggi.';
+
+  @override
   String get actionErrorAlreadyClockedIn =>
       'Hai già registrato l\'entrata oggi.';
 
@@ -624,7 +691,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get summaryRestingNote =>
-      'Giorni lavorativi senza presenza né ferie, fino a ieri';
+      'Giorni di riposo segnati, più i giorni lavorativi senza presenza né ferie fino a ieri';
 
   @override
   String get close => 'Chiudi';

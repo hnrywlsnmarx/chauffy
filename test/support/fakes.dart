@@ -10,6 +10,7 @@ import 'package:chauffy/data/models/location_fix.dart';
 import 'package:chauffy/data/models/pickup_arrival.dart';
 import 'package:chauffy/data/models/pickup_request.dart';
 import 'package:chauffy/data/models/profile.dart';
+import 'package:chauffy/data/models/rest_status.dart';
 import 'package:chauffy/data/models/shift.dart';
 import 'package:chauffy/data/models/work_calendar.dart';
 import 'package:chauffy/data/repositories/attendance_repository.dart';
@@ -245,10 +246,19 @@ class FakeSettingsRepository implements SettingsRepository {
 }
 
 class FakeAttendanceRepository implements AttendanceRepository {
-  FakeAttendanceRepository({this.today, List<AttendanceDay>? days})
-    : days = [...?days];
+  FakeAttendanceRepository({
+    this.today,
+    List<AttendanceDay>? days,
+    this.rest = const RestStatus(isWorkingDay: true, onLeave: false),
+    Set<DateTime>? restDates,
+  }) : days = [...?days],
+       restDates = {...?restDates};
 
   Attendance? today;
+  RestStatus rest;
+  final Set<DateTime> restDates;
+  final restMarks = <String>[];
+  final restCancels = <String>[];
   Object? nextError;
   final List<AttendanceDay> days;
   final clockIns = <String>[];
@@ -272,6 +282,41 @@ class FakeAttendanceRepository implements AttendanceRepository {
       for (final day in days)
         if (!day.workDate.isBefore(from) && !day.workDate.isAfter(to)) day,
     ];
+  }
+
+  @override
+  Future<RestStatus> fetchRestStatus() async => rest;
+
+  @override
+  Future<Set<DateTime>> fetchRestDates(
+    String driverId,
+    DateTime from,
+    DateTime to,
+  ) async => {
+    for (final date in restDates)
+      if (!date.isBefore(from) && !date.isAfter(to)) date,
+  };
+
+  @override
+  Future<void> markRest({
+    required String restId,
+    required DateTime deviceAt,
+  }) async {
+    restMarks.add(restId);
+    _throwIfNeeded();
+    rest = RestStatus(
+      restId: restId,
+      restedAt: DateTime.utc(2026, 12, 15, 0, 15),
+      isWorkingDay: rest.isWorkingDay,
+      onLeave: rest.onLeave,
+    );
+  }
+
+  @override
+  Future<void> cancelRest(String restId) async {
+    restCancels.add(restId);
+    _throwIfNeeded();
+    rest = RestStatus(isWorkingDay: rest.isWorkingDay, onLeave: rest.onLeave);
   }
 
   @override

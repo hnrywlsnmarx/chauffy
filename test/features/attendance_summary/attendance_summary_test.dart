@@ -76,7 +76,10 @@ WorkCalendar _december() => WorkCalendar(
   ],
 );
 
-SummaryData _decemberSummary({DateTime? today}) => buildSummary(
+SummaryData _decemberSummary({
+  DateTime? today,
+  Set<DateTime> restDates = const {},
+}) => buildSummary(
   days: [
     _day(1, worked: 9 * _hour, overtime: _hour),
     _day(5, worked: 5 * _hour, normal: 0, overtime: 5 * _hour, weekend: true),
@@ -106,6 +109,7 @@ SummaryData _decemberSummary({DateTime? today}) => buildSummary(
   today: today ?? DateTime.utc(2026, 12, 31),
   now: DateTime.utc(2026, 12, 31, 12),
   firstWorkDate: DateTime.utc(2026, 12),
+  restDates: restDates,
 );
 
 void main() {
@@ -216,6 +220,33 @@ void main() {
         ).breakdown.restingDays,
         3,
       );
+    });
+
+    test('marked rest days count today without double counting', () {
+      expect(
+        _decemberSummary(
+          today: DateTime.utc(2026, 12, 10),
+          restDates: {
+            DateTime.utc(2026, 12, 3),
+            DateTime.utc(2026, 12, 10),
+            DateTime.utc(2026, 12, 11),
+          },
+        ).breakdown.restingDays,
+        4,
+      );
+    });
+
+    test('marked rest days count before the first attendance', () {
+      final summary = buildSummary(
+        days: const [],
+        leaves: const [],
+        calendar: _december(),
+        month: DateTime.utc(2026, 12),
+        today: DateTime.utc(2026, 12, 31),
+        now: DateTime.utc(2026, 12, 31),
+        restDates: {DateTime.utc(2026, 12, 2)},
+      );
+      expect(summary.breakdown.restingDays, 1);
     });
 
     test('resting is zero without attendance in the last year', () {

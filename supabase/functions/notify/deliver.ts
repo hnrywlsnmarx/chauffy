@@ -1,6 +1,6 @@
 import { JWT } from "npm:google-auth-library@10";
 
-import { formatPeriod, formatTime, mapUrl, placeLabel, templatesFor } from "./messages.ts";
+import { formatDate, formatPeriod, formatTime, mapUrl, placeLabel, templatesFor } from "./messages.ts";
 
 export type Notification = {
   id: number;
@@ -11,7 +11,9 @@ export type Notification = {
     | "driver_arrived"
     | "arrival_cancelled"
     | "leave_requested"
-    | "leave_cancelled";
+    | "leave_cancelled"
+    | "rest_marked"
+    | "rest_cancelled";
   channel: "whatsapp" | "push";
   payload: Record<string, unknown>;
   attempts: number;
@@ -225,10 +227,42 @@ function leaveMessage(
   return { title: t.leaveCancelledTitle, body: lines.join("\n") };
 }
 
+function restMessage(
+  notification: Notification,
+  language: string,
+): { title: string; body: string } | null {
+  if (notification.event !== "rest_marked" && notification.event !== "rest_cancelled") {
+    return null;
+  }
+  const t = templatesFor(language);
+  const driver = text(notification.payload.driver_name);
+  const date = formatDate(text(notification.payload.rest_date), language);
+  return notification.event === "rest_marked"
+    ? { title: t.restMarkedTitle, body: t.restMarked(driver, date) }
+    : { title: t.restCancelledTitle, body: t.restCancelled(driver, date) };
+}
+
 export async function deliver(notification: Notification): Promise<Outcome> {
   const t = templatesFor(notification.recipient_language);
   const language = notification.recipient_language || "en";
   const payload = notification.payload;
+
+  const rest = restMessage(notification, language);
+  if (rest) {
+    if (notification.channel === "whatsapp") {
+      if (!notification.whatsapp_number) {
+        return { result: "skipped", error: "no whatsapp number" };
+      }
+      return await sendWhatsApp(notification.whatsapp_number, `Chauffy: ${rest.body}`);
+    }
+    if (notification.push_tokens.length === 0) {
+      return { result: "skipped", error: "no push token" };
+    }
+    return await sendPush(notification.push_tokens, rest.title, rest.body, {
+      event: notification.event,
+      rest_id: text(payload.rest_id),
+    });
+  }
 
   const leave = leaveMessage(notification, language);
   if (leave) {

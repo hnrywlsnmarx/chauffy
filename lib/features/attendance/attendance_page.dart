@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/time_format.dart';
 import '../../core/utils/uuid.dart';
 import '../../data/models/attendance.dart';
+import '../../data/models/rest_status.dart';
 import '../../data/repositories/attendance_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -27,10 +28,15 @@ class AttendancePage extends ConsumerWidget {
       ),
       body: RefreshIndicator(
         onRefresh: () async {
-          ref.invalidate(todayAttendanceProvider);
+          ref
+            ..invalidate(todayAttendanceProvider)
+            ..invalidate(todayRestProvider);
           try {
-            await ref.read(todayAttendanceProvider.future);
-          } on Exception {
+            await (
+              ref.read(todayAttendanceProvider.future),
+              ref.read(todayRestProvider.future),
+            ).wait;
+          } on Object {
             return;
           }
         },
@@ -53,6 +59,7 @@ class AttendancePanel extends ConsumerStatefulWidget {
 class _AttendancePanelState extends ConsumerState<AttendancePanel> {
   bool _saving = false;
   String? _pendingId;
+  String? _pendingRestId;
   Timer? _ticker;
 
   @override
@@ -71,37 +78,62 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
     super.dispose();
   }
 
-  Future<void> _clockIn() => _record((repository, l10n) async {
-    final id = _pendingId ??= generateUuidV4();
-    final saved = await repository.clockIn(
-      attendanceId: id,
-      deviceAt: DateTime.now(),
-    );
-    _pendingId = null;
-    return (at: saved.clockInAt, message: l10n.clockInRecorded);
-  });
-
-  Future<void> _clockOut(Attendance attendance) async {
+  Future<bool> _confirm({
+    required String title,
+    required String body,
+    required Key confirmKey,
+  }) async {
     final l10n = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.clockOutConfirmTitle),
-        content: Text(l10n.clockOutConfirmBody),
+        title: Text(title),
+        content: Text(body),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(l10n.cancel),
           ),
           FilledButton(
-            key: const ValueKey('confirm-clock-out'),
+            key: confirmKey,
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(l10n.confirmYes),
           ),
         ],
       ),
     );
-    if (confirmed != true || !mounted) {
+    return confirmed == true && mounted;
+  }
+
+  Future<void> _clockIn() async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await _confirm(
+      title: l10n.clockInConfirmTitle,
+      body: l10n.clockInConfirmBody,
+      confirmKey: const ValueKey('confirm-clock-in'),
+    );
+    if (!confirmed) {
+      return;
+    }
+    await _record((repository, l10n) async {
+      final id = _pendingId ??= generateUuidV4();
+      final saved = await repository.clockIn(
+        attendanceId: id,
+        deviceAt: DateTime.now(),
+      );
+      _pendingId = null;
+      return (at: saved.clockInAt, message: l10n.clockInRecorded);
+    });
+  }
+
+  Future<void> _clockOut(Attendance attendance) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await _confirm(
+      title: l10n.clockOutConfirmTitle,
+      body: l10n.clockOutConfirmBody,
+      confirmKey: const ValueKey('confirm-clock-out'),
+    );
+    if (!confirmed) {
       return;
     }
     await _record((repository, l10n) async {
@@ -113,6 +145,41 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
         at: saved.clockOutAt ?? saved.clockInAt,
         message: l10n.clockOutRecorded,
       );
+    });
+  }
+
+  Future<void> _markRest() async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await _confirm(
+      title: l10n.restConfirmTitle,
+      body: l10n.restConfirmBody,
+      confirmKey: const ValueKey('confirm-rest'),
+    );
+    if (!confirmed) {
+      return;
+    }
+    await _record((repository, l10n) async {
+      final id = _pendingRestId ??= generateUuidV4();
+      final now = DateTime.now();
+      await repository.markRest(restId: id, deviceAt: now);
+      _pendingRestId = null;
+      return (at: now, message: (_) => l10n.restRecorded);
+    });
+  }
+
+  Future<void> _cancelRest(String restId) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await _confirm(
+      title: l10n.cancelRestConfirmTitle,
+      body: l10n.cancelRestConfirmBody,
+      confirmKey: const ValueKey('confirm-cancel-rest'),
+    );
+    if (!confirmed) {
+      return;
+    }
+    await _record((repository, l10n) async {
+      await repository.cancelRest(restId);
+      return (at: DateTime.now(), message: (_) => l10n.restCancelled);
     });
   }
 
@@ -147,13 +214,21 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
       if (failure == ActionFailure.alreadyClockedIn ||
           failure == ActionFailure.attendanceDayEnded) {
         _pendingId = null;
+        _pendingRestId = null;
+      }
+      if (failure == ActionFailure.alreadyRested ||
+          failure == ActionFailure.restNotWorkingDay ||
+          failure == ActionFailure.restOnLeave) {
+        _pendingRestId = null;
       }
       if (failure == ActionFailure.featureDisabled) {
         ref.invalidate(appFeaturesProvider);
       }
       messenger.showSnackBar(SnackBar(content: Text(failure.message(l10n))));
     } finally {
-      ref.invalidate(todayAttendanceProvider);
+      ref
+        ..invalidate(todayAttendanceProvider)
+        ..invalidate(todayRestProvider);
       if (mounted) {
         setState(() => _saving = false);
       }
@@ -164,18 +239,22 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(todayAttendanceProvider);
+    final restToday = ref.watch(todayRestProvider);
 
-    if (today.hasError && !today.hasValue) {
+    if ((today.hasError && !today.hasValue) ||
+        (restToday.hasError && !restToday.hasValue)) {
       return _AttendanceView(
         title: l10n.loadFailed,
         lines: const [],
         button: OutlinedButton(
-          onPressed: () => ref.invalidate(todayAttendanceProvider),
+          onPressed: () => ref
+            ..invalidate(todayAttendanceProvider)
+            ..invalidate(todayRestProvider),
           child: Text(l10n.retry),
         ),
       );
     }
-    if (!today.hasValue) {
+    if (!today.hasValue || !restToday.hasValue) {
       return const Padding(
         padding: EdgeInsets.all(48),
         child: Center(child: CircularProgressIndicator()),
@@ -183,23 +262,111 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
     }
 
     final attendance = today.value;
+    final rest =
+        restToday.value ??
+        const RestStatus(isWorkingDay: false, onLeave: false);
+    final restId = rest.restId;
+    final clockOutAt = attendance?.clockOutAt;
+    final canClockIn = attendance == null && restId == null;
+    final canClockOut = attendance != null && clockOutAt == null;
+    final canRest =
+        attendance == null &&
+        restId == null &&
+        rest.isWorkingDay &&
+        !rest.onLeave;
+    final restHint = attendance != null || restId != null
+        ? null
+        : !rest.isWorkingDay
+        ? l10n.restOnlyWorkingDays
+        : rest.onLeave
+        ? l10n.restOnLeaveToday
+        : null;
+
+    final buttons = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _RoundButton(
+                key: const ValueKey('clock-in'),
+                label: l10n.clockInButton,
+                icon: Icons.login,
+                color: AppColors.primary,
+                busy: canClockIn && _saving,
+                onPressed: canClockIn ? _clockIn : null,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: _RoundButton(
+                key: const ValueKey('clock-out'),
+                label: l10n.clockOutButton,
+                icon: Icons.logout,
+                color: const Color(0xFFB3261E),
+                busy: canClockOut && _saving,
+                onPressed: canClockOut ? () => _clockOut(attendance) : null,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 28),
+        if (restId != null)
+          OutlinedButton.icon(
+            key: const ValueKey('cancel-rest'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            onPressed: _saving ? null : () => _cancelRest(restId),
+            icon: const Icon(Icons.undo),
+            label: Text(l10n.cancelRestButton),
+          )
+        else
+          FilledButton.tonalIcon(
+            key: const ValueKey('rest'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(56),
+            ),
+            onPressed: canRest && !_saving ? _markRest : null,
+            icon: const Icon(Icons.hotel),
+            label: Text(l10n.restButton),
+          ),
+        if (restHint != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            restHint,
+            key: const ValueKey('rest-hint'),
+            textAlign: TextAlign.center,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.muted),
+          ),
+        ],
+      ],
+    );
+
+    final restedAt = rest.restedAt;
+    if (restId != null) {
+      return _AttendanceView(
+        key: const ValueKey('attendance-resting'),
+        title: l10n.attendanceRestingTitle,
+        lines: [
+          if (restedAt != null) l10n.restedAt(formatClock(context, restedAt)),
+        ],
+        button: buttons,
+      );
+    }
+
     if (attendance == null) {
       return _AttendanceView(
         key: const ValueKey('attendance-ready'),
         title: l10n.attendanceReadyTitle,
         lines: [l10n.attendanceReadyBody],
-        button: _RoundButton(
-          key: const ValueKey('clock-in'),
-          label: l10n.clockInButton,
-          icon: Icons.login,
-          color: AppColors.primary,
-          busy: _saving,
-          onPressed: _clockIn,
-        ),
+        button: buttons,
       );
     }
 
-    final clockOutAt = attendance.clockOutAt;
     if (clockOutAt == null) {
       return _AttendanceView(
         key: const ValueKey('attendance-open'),
@@ -208,14 +375,7 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
           l10n.clockedInAt(formatClock(context, attendance.clockInAt)),
           formatElapsed(l10n, DateTime.now().difference(attendance.clockInAt)),
         ],
-        button: _RoundButton(
-          key: const ValueKey('clock-out'),
-          label: l10n.clockOutButton,
-          icon: Icons.logout,
-          color: const Color(0xFFB3261E),
-          busy: _saving,
-          onPressed: () => _clockOut(attendance),
-        ),
+        button: buttons,
       );
     }
 
@@ -227,14 +387,7 @@ class _AttendancePanelState extends ConsumerState<AttendancePanel> {
         l10n.clockedOutAt(formatClock(context, clockOutAt)),
         formatElapsed(l10n, clockOutAt.difference(attendance.clockInAt)),
       ],
-      button: _RoundButton(
-        key: const ValueKey('attendance-done-button'),
-        label: l10n.attendanceDoneLabel,
-        icon: Icons.check,
-        color: AppColors.hint,
-        busy: false,
-        onPressed: null,
-      ),
+      button: buttons,
     );
   }
 }
@@ -271,7 +424,7 @@ class _AttendanceView extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 40),
-        Center(child: button),
+        button,
       ],
     );
   }
@@ -297,39 +450,50 @@ class _RoundButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final enabled = onPressed != null && !busy;
-    return SizedBox.square(
-      dimension: 220,
-      child: Material(
-        color: color,
-        shape: const CircleBorder(),
-        elevation: enabled ? 6 : 0,
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: enabled ? onPressed : null,
-          child: Center(
-            child: busy
-                ? const SizedBox.square(
-                    dimension: 48,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 4,
-                      color: AppColors.background,
-                    ),
-                  )
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon, size: 48, color: AppColors.background),
-                      const SizedBox(height: 12),
-                      Text(
-                        label,
-                        textAlign: TextAlign.center,
-                        style: textTheme.headlineSmall?.copyWith(
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 200),
+        child: AspectRatio(
+          aspectRatio: 1,
+          child: Material(
+            color: onPressed == null ? AppColors.hint : color,
+            shape: const CircleBorder(),
+            elevation: enabled ? 6 : 0,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: enabled ? onPressed : null,
+              child: Center(
+                child: busy
+                    ? const SizedBox.square(
+                        dimension: 40,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 4,
                           color: AppColors.background,
-                          fontWeight: FontWeight.w700,
+                        ),
+                      )
+                    : Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(icon, size: 40, color: AppColors.background),
+                              const SizedBox(height: 8),
+                              Text(
+                                label,
+                                textAlign: TextAlign.center,
+                                style: textTheme.titleLarge?.copyWith(
+                                  color: AppColors.background,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+              ),
+            ),
           ),
         ),
       ),

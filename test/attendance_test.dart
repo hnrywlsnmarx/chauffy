@@ -1,8 +1,9 @@
 import 'package:chauffy/core/errors/action_failure.dart';
 import 'package:chauffy/data/models/app_role.dart';
 import 'package:chauffy/data/models/attendance.dart';
+import 'package:chauffy/data/models/rest_status.dart';
 import 'package:chauffy/data/models/shift.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -58,13 +59,20 @@ void main() {
 
     expect(find.byKey(const ValueKey('attendance-ready')), findsOneWidget);
     expect(find.text(en.clockInButton), findsOneWidget);
+    expect(find.text(en.clockOutButton), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isTrue);
+    expect(buttonEnabled(tester, 'clock-out'), isFalse);
 
     await tester.tap(find.byKey(const ValueKey('clock-in')));
+    await tester.pumpAndSettle();
+    expect(find.text(en.clockInConfirmTitle), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('confirm-clock-in')));
     await tester.pumpAndSettle();
 
     expect(harness.attendance.clockIns, hasLength(1));
     expect(find.byKey(const ValueKey('attendance-open')), findsOneWidget);
-    expect(find.text(en.clockOutButton), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isFalse);
+    expect(buttonEnabled(tester, 'clock-out'), isTrue);
 
     await tester.tap(find.byKey(const ValueKey('clock-out')));
     await tester.pumpAndSettle();
@@ -74,6 +82,34 @@ void main() {
     expect(harness.attendance.clockOuts, harness.attendance.clockIns);
     expect(find.byKey(const ValueKey('attendance-done')), findsOneWidget);
     expect(find.text(en.attendanceDoneTitle), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isFalse);
+    expect(buttonEnabled(tester, 'clock-out'), isFalse);
+  });
+
+  testWidgets('clock in can be cancelled', (tester) async {
+    final harness = AppHarness();
+    await harness.pump(tester, readySession(AppRole.driver));
+
+    await tester.tap(find.byKey(const ValueKey('clock-in')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(en.cancel));
+    await tester.pumpAndSettle();
+
+    expect(harness.attendance.clockIns, isEmpty);
+    expect(find.byKey(const ValueKey('attendance-ready')), findsOneWidget);
+  });
+
+  testWidgets('disabled clock out does nothing before clocking in', (
+    tester,
+  ) async {
+    final harness = AppHarness();
+    await harness.pump(tester, readySession(AppRole.driver));
+
+    await tester.tap(find.byKey(const ValueKey('clock-out')));
+    await tester.pumpAndSettle();
+
+    expect(find.text(en.clockOutConfirmTitle), findsNothing);
+    expect(harness.attendance.clockOuts, isEmpty);
   });
 
   testWidgets('clock out can be cancelled', (tester) async {
@@ -93,6 +129,117 @@ void main() {
     expect(find.byKey(const ValueKey('attendance-open')), findsOneWidget);
   });
 
+  testWidgets('rest is enabled on a working day before clocking in', (
+    tester,
+  ) async {
+    await AppHarness().pump(tester, readySession(AppRole.driver));
+
+    expect(restEnabled(tester), isTrue);
+    expect(find.byKey(const ValueKey('rest-hint')), findsNothing);
+  });
+
+  testWidgets('rest is disabled on weekends and public holidays', (
+    tester,
+  ) async {
+    await AppHarness(
+      attendance: FakeAttendanceRepository(
+        rest: const RestStatus(isWorkingDay: false, onLeave: false),
+      ),
+    ).pump(tester, readySession(AppRole.driver));
+
+    expect(restEnabled(tester), isFalse);
+    expect(find.text(en.restOnlyWorkingDays), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isTrue);
+  });
+
+  testWidgets('rest is disabled while on leave', (tester) async {
+    await AppHarness(
+      attendance: FakeAttendanceRepository(
+        rest: const RestStatus(isWorkingDay: true, onLeave: true),
+      ),
+    ).pump(tester, readySession(AppRole.driver));
+
+    expect(restEnabled(tester), isFalse);
+    expect(find.text(en.restOnLeaveToday), findsOneWidget);
+  });
+
+  testWidgets('rest is disabled after clocking in', (tester) async {
+    await AppHarness(
+      attendance: FakeAttendanceRepository(
+        today: Attendance(id: 'a-1', clockInAt: DateTime.utc(2026, 12, 15)),
+      ),
+    ).pump(tester, readySession(AppRole.driver));
+
+    expect(restEnabled(tester), isFalse);
+  });
+
+  testWidgets('driver marks a rest day, then cancels it', (tester) async {
+    final harness = AppHarness();
+    await harness.pump(tester, readySession(AppRole.driver));
+
+    await tester.tap(find.byKey(const ValueKey('rest')));
+    await tester.pumpAndSettle();
+    expect(find.text(en.restConfirmTitle), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('confirm-rest')));
+    await tester.pumpAndSettle();
+
+    expect(harness.attendance.restMarks, hasLength(1));
+    expect(find.byKey(const ValueKey('attendance-resting')), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isFalse);
+    expect(buttonEnabled(tester, 'clock-out'), isFalse);
+
+    await tester.tap(find.byKey(const ValueKey('cancel-rest')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('confirm-cancel-rest')));
+    await tester.pumpAndSettle();
+
+    expect(harness.attendance.restCancels, harness.attendance.restMarks);
+    expect(find.byKey(const ValueKey('attendance-ready')), findsOneWidget);
+    expect(buttonEnabled(tester, 'clock-in'), isTrue);
+    expect(restEnabled(tester), isTrue);
+  });
+
+  testWidgets('rest can be cancelled from the confirmation', (tester) async {
+    final harness = AppHarness();
+    await harness.pump(tester, readySession(AppRole.driver));
+
+    await tester.tap(find.byKey(const ValueKey('rest')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(en.cancel));
+    await tester.pumpAndSettle();
+
+    expect(harness.attendance.restMarks, isEmpty);
+    expect(find.byKey(const ValueKey('attendance-ready')), findsOneWidget);
+  });
+
+  test('rest errors are classified', () {
+    expect(
+      classifyActionError(const PostgrestException(message: 'rested_today')),
+      ActionFailure.restedToday,
+    );
+    expect(
+      classifyActionError(
+        const PostgrestException(message: 'rest_not_working_day'),
+      ),
+      ActionFailure.restNotWorkingDay,
+    );
+    expect(
+      classifyActionError(const PostgrestException(message: 'rest_on_leave')),
+      ActionFailure.restOnLeave,
+    );
+  });
+
+  test('rest status parses the server row', () {
+    final status = RestStatus.fromJson({
+      'rest_id': 'r-1',
+      'rested_at': '2026-12-15T00:15:00Z',
+      'is_working_day': true,
+      'on_leave': false,
+    });
+    expect(status.isResting, isTrue);
+    expect(status.restedAt, DateTime.utc(2026, 12, 15, 0, 15));
+  });
+
   testWidgets('already clocked in error shows a message and reloads', (
     tester,
   ) async {
@@ -103,6 +250,8 @@ void main() {
     );
 
     await tester.tap(find.byKey(const ValueKey('clock-in')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('confirm-clock-in')));
     await tester.pumpAndSettle();
 
     expect(find.text(en.actionErrorAlreadyClockedIn), findsOneWidget);
@@ -200,3 +349,17 @@ void main() {
     expect(find.text(en.noFeaturesTitle), findsOneWidget);
   });
 }
+
+bool buttonEnabled(WidgetTester tester, String key) {
+  final inkWell = tester.widget<InkWell>(
+    find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(InkWell),
+    ),
+  );
+  return inkWell.onTap != null;
+}
+
+bool restEnabled(WidgetTester tester) => tester
+    .widget<ButtonStyleButton>(find.byKey(const ValueKey('rest')))
+    .enabled;

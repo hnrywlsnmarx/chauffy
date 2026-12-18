@@ -23,7 +23,7 @@ final attendanceSummaryProvider = FutureProvider.autoDispose
       final to = monthEnd(month);
       final driverId = session.profile.id;
       final attendance = ref.watch(attendanceRepositoryProvider);
-      final (days, leaves, calendar, firstWorkDate) = await (
+      final (days, leaves, calendar, firstWorkDate, restDates) = await (
         attendance.fetchSummary(from, to),
         ref
             .watch(leaveRepositoryProvider)
@@ -33,6 +33,7 @@ final attendanceSummaryProvider = FutureProvider.autoDispose
           driverId,
           addDays(today, -_restingLookbackDays),
         ),
+        attendance.fetchRestDates(driverId, from, to),
       ).wait;
       return buildSummary(
         days: days,
@@ -42,5 +43,6 @@ final attendanceSummaryProvider = FutureProvider.autoDispose
         today: today,
         now: now,
         firstWorkDate: firstWorkDate,
+        restDates: restDates,
       );
     });

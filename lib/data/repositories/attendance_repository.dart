@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/utils/date_only.dart';
 import '../models/attendance.dart';
 import '../models/attendance_day.dart';
+import '../models/rest_status.dart';
 import '../supabase_client_provider.dart';
 
 class AttendanceRepository {
@@ -44,6 +45,43 @@ class AttendanceRepository {
         .maybeSingle();
     final value = row?['work_date'];
     return value is String ? parseDateOnly(value) : null;
+  }
+
+  Future<RestStatus> fetchRestStatus() async {
+    final row = await _client.rpc<Map<String, dynamic>>('today_rest_status');
+    return RestStatus.fromJson(row);
+  }
+
+  Future<Set<DateTime>> fetchRestDates(
+    String driverId,
+    DateTime from,
+    DateTime to,
+  ) async {
+    final rows = await _client
+        .from('rest_days')
+        .select('rest_date')
+        .eq('driver_id', driverId)
+        .eq('status', 'active')
+        .gte('rest_date', formatIsoDate(from))
+        .lte('rest_date', formatIsoDate(to));
+    return {for (final row in rows) parseDateOnly(row['rest_date'] as String)};
+  }
+
+  Future<void> markRest({
+    required String restId,
+    required DateTime deviceAt,
+  }) async {
+    await _client.rpc<dynamic>(
+      'mark_rest',
+      params: {
+        'p_rest_id': restId,
+        'p_device_at': deviceAt.toUtc().toIso8601String(),
+      },
+    );
+  }
+
+  Future<void> cancelRest(String restId) async {
+    await _client.rpc<dynamic>('cancel_rest', params: {'p_rest_id': restId});
   }
 
   Future<Attendance> clockIn({

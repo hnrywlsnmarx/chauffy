@@ -348,6 +348,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clockOutConfirmBody => 'You can clock in only once a day.';
 
   @override
+  String get clockInConfirmTitle => 'Clock in now?';
+
+  @override
+  String get clockInConfirmBody => 'Your start time will be recorded now.';
+
+  @override
+  String get restButton => 'Rest';
+
+  @override
+  String get cancelRestButton => 'Cancel rest';
+
+  @override
+  String get restConfirmTitle => 'Take today as a rest day?';
+
+  @override
+  String get restConfirmBody =>
+      'You cannot clock in today unless you cancel it. The director will be notified.';
+
+  @override
+  String get cancelRestConfirmTitle => 'Cancel today\'s rest?';
+
+  @override
+  String get cancelRestConfirmBody =>
+      'You can clock in after cancelling. The director will be notified.';
+
+  @override
+  String get restRecorded => 'Today is marked as a rest day.';
+
+  @override
+  String get restCancelled => 'Rest day cancelled.';
+
+  @override
+  String get attendanceRestingTitle => 'Resting today';
+
+  @override
+  String restedAt(String time) {
+    return 'Marked at $time';
+  }
+
+  @override
+  String get restOnlyWorkingDays => 'Rest is only available on working days.';
+
+  @override
+  String get restOnLeaveToday => 'You are on leave today.';
+
+  @override
+  String get actionErrorRestedToday =>
+      'Today is marked as a rest day. Cancel it first to clock in.';
+
+  @override
+  String get actionErrorRestNotWorkingDay =>
+      'Rest can only be marked on working days.';
+
+  @override
+  String get actionErrorRestOnLeave => 'You are on leave today.';
+
+  @override
+  String get actionErrorAlreadyRested =>
+      'Today is already marked as a rest day.';
+
+  @override
+  String get actionErrorRestNotToday => 'Only today\'s rest can be cancelled.';
+
+  @override
   String get actionErrorAlreadyClockedIn =>
       'You have already clocked in today.';
 
@@ -618,7 +682,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get summaryRestingNote =>
-      'Working days without attendance or leave, up to yesterday';
+      'Marked rest days, plus working days without attendance or leave up to yesterday';
 
   @override
   String get close => 'Close';

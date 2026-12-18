@@ -351,6 +351,70 @@ class AppLocalizationsId extends AppLocalizations {
   String get clockOutConfirmBody => 'Clock in hanya bisa sekali sehari.';
 
   @override
+  String get clockInConfirmTitle => 'Clock in sekarang?';
+
+  @override
+  String get clockInConfirmBody => 'Jam mulai kerja akan dicatat sekarang.';
+
+  @override
+  String get restButton => 'Istirahat';
+
+  @override
+  String get cancelRestButton => 'Batalkan istirahat';
+
+  @override
+  String get restConfirmTitle => 'Istirahat hari ini?';
+
+  @override
+  String get restConfirmBody =>
+      'Anda tidak bisa clock in hari ini kecuali dibatalkan. Direktur akan diberi tahu.';
+
+  @override
+  String get cancelRestConfirmTitle => 'Batalkan istirahat hari ini?';
+
+  @override
+  String get cancelRestConfirmBody =>
+      'Setelah dibatalkan Anda bisa clock in. Direktur akan diberi tahu.';
+
+  @override
+  String get restRecorded => 'Hari ini ditandai sebagai hari istirahat.';
+
+  @override
+  String get restCancelled => 'Hari istirahat dibatalkan.';
+
+  @override
+  String get attendanceRestingTitle => 'Istirahat hari ini';
+
+  @override
+  String restedAt(String time) {
+    return 'Ditandai pukul $time';
+  }
+
+  @override
+  String get restOnlyWorkingDays => 'Istirahat hanya tersedia di hari kerja.';
+
+  @override
+  String get restOnLeaveToday => 'Anda sedang cuti hari ini.';
+
+  @override
+  String get actionErrorRestedToday =>
+      'Hari ini ditandai istirahat. Batalkan dulu untuk clock in.';
+
+  @override
+  String get actionErrorRestNotWorkingDay =>
+      'Istirahat hanya bisa ditandai di hari kerja.';
+
+  @override
+  String get actionErrorRestOnLeave => 'Anda sedang cuti hari ini.';
+
+  @override
+  String get actionErrorAlreadyRested => 'Hari ini sudah ditandai istirahat.';
+
+  @override
+  String get actionErrorRestNotToday =>
+      'Hanya istirahat hari ini yang bisa dibatalkan.';
+
+  @override
   String get actionErrorAlreadyClockedIn => 'Anda sudah clock in hari ini.';
 
   @override
@@ -617,7 +681,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get summaryRestingNote =>
-      'Hari kerja tanpa absen dan tanpa cuti, sampai kemarin';
+      'Hari istirahat yang ditandai, ditambah hari kerja tanpa absen dan tanpa cuti sampai kemarin';
 
   @override
   String get close => 'Tutup';
