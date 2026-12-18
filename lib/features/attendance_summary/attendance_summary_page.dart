@@ -229,7 +229,7 @@ class _Breakdown extends StatelessWidget {
       key: ValueKey(bucket.name),
       label: _bucketLabel(l10n, bucket),
       value: value,
-      dot: _bucketDots[bucket],
+      dots: [_bucketDots[bucket]!],
     );
     return Column(
       key: const ValueKey('summary-breakdown'),
@@ -260,11 +260,29 @@ class _Breakdown extends StatelessWidget {
           title: l10n.summaryGroupOvertime,
           note: note,
           stats: [
-            for (final bucket in DayBucket.values)
-              bucketStat(
-                bucket,
-                formatHoursMinutes(breakdown.bucket(bucket).overtimeSeconds),
+            _Stat(
+              key: const ValueKey('overtime-regular-saturday'),
+              label: l10n.summaryOvertimeRegularSaturday,
+              value: formatHoursMinutes(
+                breakdown.bucket(DayBucket.regular).overtimeSeconds +
+                    breakdown.bucket(DayBucket.saturday).overtimeSeconds,
               ),
+              dots: [
+                _bucketDots[DayBucket.regular]!,
+                _bucketDots[DayBucket.saturday]!,
+              ],
+            ),
+            bucketStat(
+              DayBucket.sundayHoliday,
+              formatHoursMinutes(
+                breakdown.bucket(DayBucket.sundayHoliday).overtimeSeconds,
+              ),
+            ),
+            _Stat(
+              key: const ValueKey('overtime-total'),
+              label: l10n.summaryOvertimeTotal,
+              value: formatHoursMinutes(breakdown.overtimeSeconds),
+            ),
           ],
         ),
         _StatGroup(
@@ -274,13 +292,8 @@ class _Breakdown extends StatelessWidget {
           stats: [
             _Stat(
               key: const ValueKey('overall-worked'),
-              label: l10n.summaryGroupHours,
+              label: l10n.summaryWorkedWithOvertime,
               value: formatHoursMinutes(breakdown.workedSeconds),
-            ),
-            _Stat(
-              key: const ValueKey('overall-overtime'),
-              label: l10n.summaryGroupOvertime,
-              value: formatHoursMinutes(breakdown.overtimeSeconds),
             ),
           ],
         ),
@@ -375,19 +388,18 @@ class _Stat extends StatelessWidget {
     super.key,
     required this.label,
     required this.value,
-    this.dot,
+    this.dots = const [],
     this.hint,
   });
 
   final String label;
   final String value;
-  final Color? dot;
+  final List<Color> dots;
   final String? hint;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final dotColor = dot;
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: const BoxDecoration(
@@ -400,7 +412,7 @@ class _Stat extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (dotColor != null) ...[
+              for (final dotColor in dots)
                 Container(
                   width: 7,
                   height: 7,
@@ -410,7 +422,6 @@ class _Stat extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                 ),
-              ],
               Expanded(
                 child: Text(
                   label.toUpperCase(),

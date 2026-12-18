@@ -598,6 +598,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryBucketSundayHoliday => 'Sunday / public holiday';
 
   @override
+  String get summaryOvertimeRegularSaturday =>
+      'Overtime (regular day + Saturday)';
+
+  @override
+  String get summaryOvertimeTotal => 'Total overtime';
+
+  @override
+  String get summaryWorkedWithOvertime => 'Working hours + overtime';
+
+  @override
   String get summaryLeave => 'Leave';
 
   @override

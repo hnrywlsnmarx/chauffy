@@ -1141,6 +1141,24 @@ abstract class AppLocalizations {
   /// **'Sunday / public holiday'**
   String get summaryBucketSundayHoliday;
 
+  /// No description provided for @summaryOvertimeRegularSaturday.
+  ///
+  /// In en, this message translates to:
+  /// **'Overtime (regular day + Saturday)'**
+  String get summaryOvertimeRegularSaturday;
+
+  /// No description provided for @summaryOvertimeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total overtime'**
+  String get summaryOvertimeTotal;
+
+  /// No description provided for @summaryWorkedWithOvertime.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours + overtime'**
+  String get summaryWorkedWithOvertime;
+
   /// No description provided for @summaryLeave.
   ///
   /// In en, this message translates to:

@@ -604,6 +604,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get summaryBucketSundayHoliday => 'Domenica / festivi';
 
   @override
+  String get summaryOvertimeRegularSaturday =>
+      'Straordinario (feriale + sabato)';
+
+  @override
+  String get summaryOvertimeTotal => 'Straordinario totale';
+
+  @override
+  String get summaryWorkedWithOvertime => 'Ore di lavoro + straordinario';
+
+  @override
   String get summaryLeave => 'Ferie';
 
   @override
